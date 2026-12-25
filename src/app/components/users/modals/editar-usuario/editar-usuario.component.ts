@@ -21,7 +21,7 @@ export class EditarUsuarioComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       telefono: ['', Validators.required],
       rol: ['', Validators.required],
-      clave: ['', Validators.required],
+      clave: [''],
       residencia: ['',Validators.required]
       }); 
   }
@@ -33,7 +33,7 @@ export class EditarUsuarioComponent implements OnInit {
       email: [this.user?.email || '', [Validators.required, Validators.email]],
       telefono: [this.user?.telefono || '', Validators.required],
       rol: [this.user?.rol || '', Validators.required],
-      clave: [this.user?.password, Validators.required],
+      clave: [''],
       residencia: [this.user?.residencia,Validators.required]
     });
     this.getResidencia();

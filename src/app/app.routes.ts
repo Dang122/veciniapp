@@ -11,36 +11,18 @@ export const routes: Routes = [
     path: 'components',
     children: [
       { path: 'error_404', loadComponent: () => import('./features/error/not-found').then((m) => m.NotFound) },
-      // Administración
-      {
-        path: 'dashboard', ...admin,
-        loadComponent: () => import('./components/dashboard/dashboard.component').then((m) => m.DashboardComponent),
-      },
-      {
-        path: 'users', ...admin,
-        loadComponent: () => import('./components/users/users.component').then((m) => m.UsersComponent),
-      },
-      {
-        path: 'incidencias', ...admin,
-        loadComponent: () => import('./components/incidencias/incidencias.component').then((m) => m.IncidenciasComponent),
-      },
-      {
-        path: 'anuncios', ...admin,
-        loadComponent: () => import('./components/anuncios/anuncios.component').then((m) => m.AnunciosComponent),
-      },
-      {
-        path: 'reservas-admin', ...admin,
-        loadComponent: () => import('./components/reservas-admin/reservas-admin.component').then((m) => m.ReservasAdminComponent),
-      },
-      {
-        path: 'residencias', ...admin,
-        loadComponent: () => import('./components/residencias/residencias.component').then((m) => m.ResidenciasComponent),
-      },
-      // Con la estructura nueva
       {
         path: '', canActivate: [sessionGuard],
         loadComponent: () => import('./layout/shell').then((m) => m.Shell),
         children: [
+          // Administración
+          { path: 'dashboard', ...admin, loadComponent: () => import('./features/admin/inicio').then((m) => m.InicioAdmin) },
+          { path: 'incidencias', ...admin, loadComponent: () => import('./features/admin/incidencias').then((m) => m.IncidenciasAdmin) },
+          { path: 'reservas-admin', ...admin, loadComponent: () => import('./features/admin/reservas').then((m) => m.ReservasAdmin) },
+          { path: 'anuncios', ...admin, loadComponent: () => import('./features/admin/anuncios').then((m) => m.AnunciosAdmin) },
+          { path: 'users', ...admin, loadComponent: () => import('./features/admin/usuarios').then((m) => m.UsuariosAdmin) },
+          { path: 'residencias', ...admin, loadComponent: () => import('./features/admin/residencias').then((m) => m.ResidenciasAdmin) },
+          // Vecino
           { path: 'dashboard-user', loadComponent: () => import('./features/vecino/inicio').then((m) => m.InicioVecino) },
           { path: 'incidencia', loadComponent: () => import('./features/vecino/incidencias').then((m) => m.IncidenciasVecino) },
           { path: 'reserva', loadComponent: () => import('./features/vecino/reservas').then((m) => m.ReservasVecino) },

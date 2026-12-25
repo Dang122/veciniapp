@@ -2,10 +2,10 @@
   <div class="min-h-dvh lg:flex">
     <aside class="flex flex-col gap-4 bg-ink p-3.5 text-white lg:sticky lg:top-0 lg:h-dvh lg:w-58 lg:gap-6 lg:py-6">
       <a routerLink="/components/dashboard" class="px-3"><app-logo /></a>
-      <nav aria-label="Principal" class="flex gap-1 overflow-x-auto lg:flex-1 lg:flex-col">
+      <nav aria-label="Principal" class="grid grid-cols-3 gap-1 sm:grid-cols-6 lg:flex lg:flex-1 lg:flex-col">
         @for (item of items(); track item.path) {
           <a [routerLink]="item.path" routerLinkActive="bg-action font-semibold text-white!" ariaCurrentWhenActive="page"
-            class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-[#d5e0e5] hover:bg-white/10">
+            class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-[#d5e0e5] hover:bg-white/10 max-lg:flex-col max-lg:justify-center max-lg:gap-0.5 max-lg:px-1 max-lg:py-1.5 max-lg:text-sm">
             <app-icon [name]="item.icon" [size]="21" />{{ item.label }}
           </a>
         }

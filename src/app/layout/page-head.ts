@@ -8,7 +8,10 @@ import { Session } from '../core/session';
   host: { class: 'block' },
   template: `
     @if (session.isAdmin()) {
-      <h1 class="text-[32px] leading-tight tracking-tight">{{ heading() }}</h1>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-[32px] leading-tight tracking-tight">{{ heading() }}</h1>
+        <ng-content />
+      </div>
     } @else {
       <div class="border-b-10 border-ink bg-brand text-white">
         <div class="mx-auto max-w-5xl px-5 pt-5 pb-6">

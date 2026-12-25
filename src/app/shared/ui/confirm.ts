@@ -1,6 +1,8 @@
 import { DIALOG_DATA, Dialog, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
+import { errorMessage } from './error-message';
+import { Toast } from './toast';
 
 interface Question {
   title: string;
@@ -30,6 +32,7 @@ class ConfirmDialog {
 @Injectable({ providedIn: 'root' })
 export class Confirm {
   private dialog = inject(Dialog);
+  private toast = inject(Toast);
 
   async ask(question: Question): Promise<boolean> {
     const ref = this.dialog.open<boolean>(ConfirmDialog, {
@@ -40,5 +43,18 @@ export class Confirm {
       panelClass: ['overflow-hidden', 'rounded-lg', 'shadow-xl'],
     });
     return (await firstValueFrom(ref.closed)) ?? false;
+  }
+
+  /** Pregunta, ejecuta la petición y avisa del resultado. Devuelve si se ha completado. */
+  async run(question: Question, request: Observable<unknown>, success: string): Promise<boolean> {
+    if (!(await this.ask(question))) return false;
+    try {
+      await firstValueFrom(request);
+      this.toast.success(success);
+      return true;
+    } catch (error) {
+      this.toast.error(errorMessage(error, 'No se ha podido eliminar. Inténtalo de nuevo.'));
+      return false;
+    }
   }
 }

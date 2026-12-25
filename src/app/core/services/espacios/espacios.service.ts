@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, throwError } from 'rxjs';
+import { Observable } from 'rxjs';
 import { TEST_URL_API } from '../../../../enviroments/enviroments';
 @Injectable({
   providedIn: 'root'
@@ -9,17 +9,8 @@ export class EspaciosService {
 private http = inject(HttpClient);
 
 
-private handleError(error: any): Observable<never> {
-  console.error('Error occurred:', error);
-  return throwError('Something bad happened; please try again later.');
-}
-
-
-
 getEspacios() : Observable<any>{
-  return this.http.get(`${TEST_URL_API}/reservas/obtener-espacios`).pipe(
-    catchError(this.handleError)
-  );
+  return this.http.get(`${TEST_URL_API}/reservas/obtener-espacios`);
 }
 
 crearEspacio(espacio: any): Observable<any> {
@@ -33,10 +24,7 @@ editarEspacio(espacio: any): Observable<any> {
 }
 
 eliminarEspacio(id_espacio: number): Observable<any> {
-  return this.http.delete(`${TEST_URL_API}/reservas/eliminar-espacio/${id_espacio}`)
-    .pipe(
-      catchError(this.handleError)
-    );
+  return this.http.delete(`${TEST_URL_API}/reservas/eliminar-espacio/${id_espacio}`);
 }
 
 }

@@ -53,6 +53,14 @@ export interface Espacio {
   residencia: number;
 }
 
+export interface Reserva {
+  id: number;
+  fecha: string;
+  hora: string;
+  id_espacio: number;
+  id_vecino: number;
+}
+
 export interface ReservaVecino {
   fecha: string;
   hora: string;

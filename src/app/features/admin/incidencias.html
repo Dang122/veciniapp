@@ -1,0 +1,51 @@
+<app-page-head heading="Incidencias">
+  <button type="button" class="button button-primary" (click)="create()"><app-icon name="plus" [size]="18" />Nueva incidencia</button>
+</app-page-head>
+
+<div class="flex items-start gap-7">
+  <!-- Sin sitio para las dos columnas, el detalle ocupa el lugar de la lista. -->
+  <div class="min-w-0 flex-1" [class.max-xl:hidden]="selected()">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div role="group" aria-label="Filtrar por estado" class="flex flex-wrap gap-1">
+        @for (tab of tabs(); track tab.label) {
+          <button type="button" class="tab" [attr.aria-pressed]="estado() === tab.estado" (click)="estado.set(tab.estado)">
+            {{ tab.label }} <span class="ml-1 font-medium">{{ tab.count }}</span>
+          </button>
+        }
+      </div>
+      <app-search-field label="Buscar incidencia" [(value)]="term" />
+    </div>
+    <app-load-state [data]="incidencias" empty="No hay incidencias.">
+      @if (visible().length) {
+        <table class="list">
+          <thead><tr><th scope="col" class="w-2/5">Descripción</th><th scope="col">Estado</th><th scope="col">Vecino</th><th scope="col">Residencia</th><th scope="col">Fecha</th></tr></thead>
+          <tbody>
+            @for (incidencia of visible(); track incidencia.id) {
+              <tr [class.bg-pale]="incidencia.id === selectedId()">
+                <th scope="row">
+                  <button type="button" class="min-h-11 w-full text-left font-semibold underline-offset-3 hover:underline"
+                    [attr.aria-expanded]="incidencia.id === selectedId()" (click)="selectedId.set(incidencia.id)">
+                    <span class="line-clamp-2">{{ incidencia.descripcion }}</span>
+                  </button>
+                </th>
+                <td data-label="Estado"><app-status-chip [status]="incidencia.estado" /></td>
+                <td data-label="Vecino">{{ usuarios.name(incidencia.id_vecino) }}</td>
+                <td data-label="Residencia">{{ residencias.name(incidencia.residencia) }}</td>
+                <td data-label="Fecha" class="whitespace-nowrap tabular-nums">{{ incidencia.fecha | date: 'd MMM' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="py-6 text-muted">Ninguna incidencia coincide con el filtro.</p>
+      }
+    </app-load-state>
+  </div>
+
+  @if (selected(); as incidencia) {
+    @for (item of [incidencia]; track item.id) {
+      <app-incidencia-detalle class="w-full xl:w-88 xl:shrink-0" [incidencia]="item" [vecino]="usuarios.name(item.id_vecino)" [residencia]="residencias.name(item.residencia)"
+        (changed)="update($event)" (removed)="removed(item.id)" (closed)="close()" />
+    }
+  }
+</div>

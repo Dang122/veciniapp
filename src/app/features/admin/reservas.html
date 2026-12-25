@@ -1,0 +1,62 @@
+<app-page-head heading="Reservas" />
+
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <div role="group" aria-label="Filtrar por fecha" class="flex gap-1">
+    @for (tab of tabs(); track tab.past) {
+      <button type="button" class="tab" [attr.aria-pressed]="past() === tab.past" (click)="past.set(tab.past)">
+        {{ tab.label }} <span class="ml-1 font-medium">{{ tab.count }}</span>
+      </button>
+    }
+  </div>
+  <app-search-field label="Buscar reserva" [(value)]="term" />
+</div>
+<app-load-state [data]="reservas" empty="Todavía no hay reservas.">
+  @if (visible().length) {
+    <table class="list">
+      <thead><tr><th scope="col">Espacio</th><th scope="col">Vecino</th><th scope="col">Día</th><th scope="col">Hora</th>
+        <th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+      <tbody>
+        @for (reserva of visible(); track reserva.id) {
+          <tr>
+            <th scope="row">{{ espacio(reserva.id_espacio) }}</th>
+            <td data-label="Vecino">{{ usuarios.name(reserva.id_vecino) }}</td>
+            <td data-label="Día" class="tabular-nums">{{ reserva.fecha | date: 'EEE d MMM y' }}</td>
+            <td data-label="Hora" class="tabular-nums">{{ reserva.hora.slice(0, 5) }}</td>
+            <td><div class="ml-auto flex justify-end">
+              <button type="button" class="icon-button" aria-label="Editar reserva" (click)="editReserva(reserva)"><app-icon name="edit" /></button>
+              <button type="button" class="icon-button" aria-label="Eliminar reserva" (click)="removeReserva(reserva)"><app-icon name="trash" /></button>
+            </div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="py-6 text-muted">{{ term() ? 'Ninguna reserva coincide con la búsqueda.' : past() ? 'No hay reservas pasadas.' : 'No hay reservas próximas.' }}</p>
+  }
+</app-load-state>
+
+<section class="mt-12">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-4">
+    <h2 class="text-[22px]">Espacios comunes</h2>
+    <button type="button" class="button button-quiet" (click)="editEspacio()"><app-icon name="plus" [size]="18" />Nuevo espacio</button>
+  </div>
+  <app-load-state [data]="espacios" empty="Todavía no hay espacios. Crea uno para que los vecinos puedan reservarlo.">
+    <table class="list">
+      <thead><tr><th scope="col">Nombre</th><th scope="col">Descripción</th><th scope="col">Residencia</th>
+        <th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+      <tbody>
+        @for (item of rows(espacios); track item.id) {
+          <tr>
+            <th scope="row">{{ item.nombre }}</th>
+            <td data-label="Descripción">{{ item.descripcion }}</td>
+            <td data-label="Residencia">{{ residencias.name(item.residencia) }}</td>
+            <td><div class="ml-auto flex justify-end">
+              <button type="button" class="icon-button" [attr.aria-label]="'Editar ' + item.nombre" (click)="editEspacio(item)"><app-icon name="edit" /></button>
+              <button type="button" class="icon-button" [attr.aria-label]="'Eliminar ' + item.nombre" (click)="removeEspacio(item)"><app-icon name="trash" /></button>
+            </div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </app-load-state>
+</section>

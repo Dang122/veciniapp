@@ -13,6 +13,8 @@ const paths = {
   chevron: 'M9 5l7 7-7 7',
   exit: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
   photo: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9.5v.01',
+  edit: 'M5 19h4L19 9l-4-4L5 15zM13 7l4 4',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5',
   trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
 } as const;
 

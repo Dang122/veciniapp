@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Frontend de VeciniApp (comunidades de vecinos). Angular 22 con componentes standalone, Bootstrap 5 y ng-bootstrap.
-Está en curso un rediseño que retira Bootstrap: ver `odd/tasks/rediseno-frontend.md`.
+Frontend de VeciniApp (comunidades de vecinos). Angular 22 con componentes standalone, signals y
+Tailwind CSS 4. Sin zone.js: la pantalla solo se actualiza cuando cambia un signal.
 La API es un proyecto Express en otro repositorio (`backend-veciniapp`), con su propio `AGENTS.md`.
 
 ## Comandos
@@ -15,11 +15,14 @@ Los tests simulan la API: no necesitan el backend. `src/app/testing/helpers.ts` 
 
 - `src/app/app.routes.ts`: rutas; cada pantalla se carga por separado
 - `src/app/app.config.ts`: router, HTTP e interceptor
-- `src/app/auth/`: login
-- `src/app/components/<pantalla>/`: la pantalla y sus modales
+- `src/app/layout/`: cabecera, menú según el rol y título de pantalla
+- `src/app/features/`: pantallas, agrupadas en `auth`, `vecino`, `admin`, `perfil` y `error`
+- `src/app/shared/ui/`: piezas comunes (iconos, diálogos, avisos, estados de carga, fotos)
+- `src/app/core/session.ts`: usuario con sesión iniciada; entrar y salir
+- `src/styles.css`: colores, tipografía y clases comunes (`button`, `field`, `list`, `tab`)
 - `src/app/core/services/`: un servicio por recurso; es la única capa que llama a la API
 - `src/app/core/interceptors/auth.interceptor.ts`: envía el token y gestiona la sesión caducada
-- `src/app/core/guards/role.guard.ts`: acceso por rol
+- `src/app/core/guards/`: sesión (`sessionGuard`) y rol (`roleGuard`)
 - `src/app/core/services/api-contract.spec.ts`: rutas y métodos acordados con el backend
 - `src/enviroments/enviroments.ts`: URL de la API (`TEST_URL_API`)
 
@@ -27,17 +30,21 @@ La carpeta se llama `enviroments`, sin la segunda «n»: respetar el nombre en l
 
 ## Reglas
 
-- **Componentes:** standalone, con `inject()`, `@if`/`@for` y signals en el código nuevo. No crear NgModules.
+- **Componentes:** standalone y `OnPush`, con `inject()`, `@if`/`@for` y signals. No crear NgModules.
 - **Rutas:** en `app.routes.ts`, con `loadComponent`. Las de administración llevan `...admin` (guard y rol).
-  El guard solo lee `localStorage`; la protección real es `requireAdmin` en el backend.
+  Los guards solo leen `localStorage`; la protección real es `requireAdmin` en el backend.
 - **Peticiones:** desde un servicio, con `${TEST_URL_API}/...`. No añadir la cabecera `Authorization` a mano:
   el interceptor solo la pone en las URL que empiezan por `TEST_URL_API`.
-- **Imágenes:** la API exige token también para verlas. Pedirlas con `responseType: 'blob'`, no con la URL en `src`.
+- **Imágenes:** la API exige token también para verlas. Usar `<app-photo>`, no la URL en `src`.
 - **401:** el interceptor cierra la sesión, salvo en `/login` y `/change-password/`, donde significa
   contraseña incorrecta.
 - **URL de la API:** no hay `fileReplacements`, así que desarrollo y producción comparten archivo.
   No subir `localhost`.
-- **Interfaz:** modales con `NgbModal`, avisos con `sweetalert2`, iconos de `bootstrap-icons`.
+- **Datos:** listas con `rxResource`, mostradas con `<app-load-state>` (carga, error y vacío). Leerlas con `rows()`:
+  `value()` lanza una excepción si la carga falló.
+- **Diálogos:** formularios con `Forms.open()`, borrados con `Confirm.run()` y avisos con `Toast`.
+- **Interfaz:** el vecino usa sobre todo el móvil y el administrador, el escritorio; comprobar los dos tamaños.
+  Zonas táctiles de 44 px como mínimo. Iconos en `shared/ui/icon.ts`.
 - Textos y comentarios en español.
 
 ## Contrato con el backend

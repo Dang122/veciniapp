@@ -1,7 +1,7 @@
 # VeciniApp
 
 Aplicación web para comunidades de vecinos: anuncios, incidencias y reservas de espacios comunes.
-Angular 22 con Bootstrap 5. La API está en otro repositorio, `backend-veciniapp`.
+Angular 22 con Tailwind CSS 4. La API está en otro repositorio, `backend-veciniapp`.
 
 ## Puesta en marcha
 
@@ -42,7 +42,8 @@ Todas cuelgan de `/components`, salvo el login (`/auth`).
 | `admin` | `reservas-admin` | Espacios comunes y reservas |
 | `user` | `dashboard-user` | Inicio del vecino |
 | `user` | `incidencia` | Incidencias propias |
-| `user` | `reserva` | Reservar un espacio y ver reservas anteriores |
+| `user` | `reserva` | Reservar un espacio y ver sus reservas |
+| ambos | `perfil` | Datos personales, foto y contraseña |
 
 ## Sesión
 

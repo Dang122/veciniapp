@@ -1,21 +1,27 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import Swal from 'sweetalert2';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UsersService } from '../../../core/services/users/users.service';
 import { ChangePasswordComponent } from '../change-password/change-password.component';
+import { NgxDropzoneModule } from 'ngx-dropzone';
 @Component({
     selector: 'app-perfil',
     templateUrl: './perfil.component.html',
     styleUrls: ['./perfil.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgxDropzoneModule]
 })
 export class PerfilComponent implements OnInit {
+  private usersService = inject(UsersService);
+  private fb = inject(FormBuilder);
+  activeModal = inject(NgbActiveModal);
+  private modalService = inject(NgbModal);
+
   perfilForm: FormGroup;
   usuario: any ;
   files: File[] = [];
-  constructor(private usersService : UsersService,private fb : FormBuilder, public activeModal: NgbActiveModal, private modalService : NgbModal) {
+  constructor() {
     this.perfilForm = this.fb.group({
       nombre: ['', Validators.required],
       apellidos: ['', Validators.required],

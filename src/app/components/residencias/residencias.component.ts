@@ -1,10 +1,11 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ResidenciasService } from '../../core/services/residencias/residencias.service';
 import { UsersService } from '../../core/services/users/users.service';
 import Swal from 'sweetalert2';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditarResidenciaComponent } from './editar-residencia/editar-residencia.component';
+import { NavbarComponent } from '../navbar/navbar.component';
  // Ajusta según la ubicación de tu servicio
 
 @Component({
@@ -12,13 +13,18 @@ import { EditarResidenciaComponent } from './editar-residencia/editar-residencia
     templateUrl: './residencias.component.html',
     styleUrls: ['./residencias.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarComponent, ReactiveFormsModule]
 })
 export class ResidenciasComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private residenciaService = inject(ResidenciasService);
+  private userService = inject(UsersService);
+  private modalService = inject(NgbModal);
+
   residenciaForm: FormGroup;
   residencias: any[] = []; // Supongamos que esta es tu lista de residencias
 
-  constructor(private fb: FormBuilder, private residenciaService: ResidenciasService,private userService : UsersService, private modalService: NgbModal) {
+  constructor() {
     this.residenciaForm = this.fb.group({
       nombre: ['', Validators.required],
       direccion: ['', Validators.required]

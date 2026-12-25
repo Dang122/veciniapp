@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EspaciosService } from '../../core/services/espacios/espacios.service';
 import { ReservasService } from '../../core/services/reservas/reservas.service';
 import { UsersService } from '../../core/services/users/users.service';
@@ -7,19 +7,26 @@ import { NewEspacioComponent } from './modals/new-espacio/new-espacio.component'
 import { EditarEspacioComponent } from './modals/editar-espacio/editar-espacio.component';
 import Swal from 'sweetalert2';
 import { EditarReservaComponent } from './modals/editar-reserva/editar-reserva.component';
+import { NavbarComponent } from '../navbar/navbar.component';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { DatePipe } from '@angular/common';
 @Component({
     selector: 'app-reservas-admin',
     templateUrl: './reservas-admin.component.html',
     styleUrls: ['./reservas-admin.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarComponent, NgxPaginationModule, DatePipe]
 })
 export class ReservasAdminComponent implements OnInit {
+  private espaciosService = inject(EspaciosService);
+  private reservasService = inject(ReservasService);
+  private userService = inject(UsersService);
+  private modalService = inject(NgbModal);
+
   reservas: any[] = [];
   espacios : any;
   usuarios: any
   p: number = 1;
-  constructor(private espaciosService : EspaciosService, private reservasService : ReservasService,private userService : UsersService,private modalService: NgbModal) { }
 
   ngOnInit() {
     this.obtenerUsuarios();

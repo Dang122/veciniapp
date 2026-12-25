@@ -1,20 +1,23 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { UsersService } from '../../core/services/users/users.service';
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NuevoUsuarioComponent } from './modals/nuevo-usuario/nuevo-usuario.component';
 import { EditarUsuarioComponent } from './modals/editar-usuario/editar-usuario.component';
 import Swal from 'sweetalert2';
+import { NavbarComponent } from '../navbar/navbar.component';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 @Component({
     selector: 'app-users',
     templateUrl: './users.component.html',
     styleUrls: ['./users.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarComponent, ReactiveFormsModule, FormsModule]
 })
 export class UsersComponent implements OnInit {
-  residencias: any;
+  private userService = inject(UsersService);
+  private modalService = inject(NgbModal);
 
-  constructor(private userService : UsersService, private modalService: NgbModal) { }
+  residencias: any;
   usuarios : any[] = []
   searchTerm: string = '';
   ngOnInit() {

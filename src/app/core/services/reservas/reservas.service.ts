@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, throwError } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { TEST_URL_API } from '../../../../enviroments/enviroments';
@@ -6,8 +6,8 @@ import { TEST_URL_API } from '../../../../enviroments/enviroments';
   providedIn: 'root'
 })
 export class ReservasService {
+private http = inject(HttpClient);
 
-constructor(private http : HttpClient) { }
 
 private handleError(error: any): Observable<never> {
   console.error('Error occurred:', error);

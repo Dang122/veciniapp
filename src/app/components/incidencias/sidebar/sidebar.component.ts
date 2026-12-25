@@ -1,10 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { IncidenciasService } from '../../../core/services/incidencias/incidencias.service';
 import { PreviewImagenComponent } from '../modals/preview/preview.component';
 import Swal from 'sweetalert2';
+import { NgClass } from '@angular/common';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { SafeUrlPipe } from './safeUrl.pipe';
 interface Imagen {
   url: string;
   id_imagen : any;
@@ -17,9 +20,14 @@ interface Imagen {
     templateUrl: './sidebar.component.html',
     styleUrls: ['./sidebar.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgClass, ReactiveFormsModule, FormsModule, SafeUrlPipe]
 })
 export class SidebarComponent implements OnInit {
+  private clipboard = inject(Clipboard);
+  private router = inject(Router);
+  private modalService = inject(NgbModal);
+  private incidenciasService = inject(IncidenciasService);
+
 
   @Input() incidencia: any;
   @Input() isActive: boolean = false;
@@ -36,12 +44,6 @@ export class SidebarComponent implements OnInit {
   map: any;
   imagenes :  Imagen[]  = [];
   private isLoadingImages = false;
-  constructor(
-    private clipboard: Clipboard,
-    private router: Router,
-    private modalService: NgbModal,
-    private incidenciasService: IncidenciasService,
-  ) { }
 
   
   ngOnInit(): void {

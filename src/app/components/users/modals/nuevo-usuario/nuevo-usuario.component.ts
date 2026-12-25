@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { UsersService } from '../../../../core/services/users/users.service';
@@ -8,9 +8,13 @@ import Swal from 'sweetalert2';
     templateUrl: './nuevo-usuario.component.html',
     styleUrls: ['./nuevo-usuario.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule]
 })
 export class NuevoUsuarioComponent implements OnInit {
+  activeModal = inject(NgbActiveModal);
+  private formBuilder = inject(FormBuilder);
+  private userService = inject(UsersService);
+
   public formulario: FormGroup;
   selectedFile: any;
   @Output() passEntry: EventEmitter<any> = new EventEmitter();
@@ -23,7 +27,7 @@ export class NuevoUsuarioComponent implements OnInit {
   @ViewChild('rol') rolField!: ElementRef;
   @ViewChild('clave') claveField!: ElementRef;
   @ViewChild('residenciaId') residenciaField!: ElementRef;
-  constructor(public activeModal: NgbActiveModal,private formBuilder: FormBuilder,private userService : UsersService) { 
+  constructor() { 
     this.formulario = this.formBuilder.group({
     nombre: ['', Validators.required],
     apellidos: ['', Validators.required],

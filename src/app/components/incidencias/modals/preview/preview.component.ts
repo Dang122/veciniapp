@@ -1,22 +1,25 @@
-import { Component, OnInit, Input, SimpleChanges, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, SimpleChanges, ChangeDetectorRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { IncidenciasService } from '../../../../core/services/incidencias/incidencias.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { SafeUrlPipe } from '../../sidebar/safeUrl.pipe';
 declare var $: any;
 @Component({
     selector: 'app-preview-imagen',
     templateUrl: './preview.component.html',
     styleUrls: ['./preview.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [SafeUrlPipe]
 })
 
 export class PreviewImagenComponent implements OnInit {
+  private incidenciasService = inject(IncidenciasService);
+  private cdr = inject(ChangeDetectorRef);
+  activeModal = inject(NgbActiveModal);
+
   @Input() imagen: any;
   fileUrl: any;
   mimeType: any;
   isLoading = false;
-
-  constructor(private incidenciasService : IncidenciasService, private cdr: ChangeDetectorRef, public activeModal: NgbActiveModal) { }
 
   ngOnInit() {
     this.fileUrl = this.imagen

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Route, Router, RouterStateSnapshot } from '@angular/router';
-import { routes } from '../../components/components-routing.module';
+import { routes } from '../../app.routes';
 import { signIn, signOut } from '../../testing/helpers';
 import { roleGuard } from './role.guard';
 
@@ -36,12 +36,13 @@ describe('roleGuard', () => {
   });
 
   it('protege todas las pantallas de administración', () => {
+    const screens = routes.find((route) => route.path === 'components')!.children!;
     const isProtected = (route: Route) =>
       !!route.canActivate?.includes(roleGuard) && route.data?.['expectedRole'] === 'admin';
-    expect(routes.filter(isProtected).map((route) => route.path).sort()).toEqual([
+    expect(screens.filter(isProtected).map((route) => route.path).sort()).toEqual([
       'anuncios', 'dashboard', 'incidencias', 'reservas-admin', 'residencias', 'users',
     ]);
-    expect(routes.filter((route) => !isProtected(route)).map((route) => route.path).sort()).toEqual([
+    expect(screens.filter((route) => !isProtected(route)).map((route) => route.path).sort()).toEqual([
       'dashboard-user', 'error_404', 'incidencia', 'reserva',
     ]);
   });

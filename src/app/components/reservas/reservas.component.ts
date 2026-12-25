@@ -1,24 +1,30 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import Swal from 'sweetalert2';
 import { ReservasService } from '../../core/services/reservas/reservas.service';
 import { EspaciosService } from '../../core/services/espacios/espacios.service';
+import { NavbarUserComponent } from '../navbar-user/navbar-user.component';
+import { DatePipe } from '@angular/common';
 @Component({
     selector: 'app-reservas',
     templateUrl: './reservas.component.html',
     styleUrls: ['./reservas.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarUserComponent, ReactiveFormsModule, DatePipe]
 })
 export class ReservasComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private reservasService = inject(ReservasService);
+  private espaciosService = inject(EspaciosService);
+
   reservasForm: FormGroup;
   espacios: any[] = [];
   reservas: any[] = [];
   reservasAnteriores : any[] = [];
   horasDisponibles: string[] = [];
   minDate: string | undefined;
-  constructor(private fb: FormBuilder, private reservasService: ReservasService, private espaciosService : EspaciosService) {  
+  constructor() {  
     this.reservasForm = this.fb.group({
     espacio: ['', Validators.required],
     fecha: ['', Validators.required],

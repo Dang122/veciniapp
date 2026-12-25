@@ -70,19 +70,15 @@ export class IncidenciasVecino {
   }
 
   protected async remove(incidencia: Incidencia) {
-    const confirmed = await this.confirm.ask({
-      title: '¿Eliminar esta incidencia?',
-      text: `Se borrará «${incidencia.descripcion}» con sus fotos. No se puede deshacer.`,
-      action: 'Eliminar incidencia',
-    });
-    if (!confirmed) return;
-
-    this.service.deleteIncidencia(incidencia.id).subscribe({
-      next: () => {
-        this.incidencias.update((list) => list.filter(({ id }) => id !== incidencia.id));
-        this.toast.success('Incidencia eliminada.');
+    const removed = await this.confirm.run(
+      {
+        title: '¿Eliminar esta incidencia?',
+        text: `Se borrará «${incidencia.descripcion}» con sus fotos. No se puede deshacer.`,
+        action: 'Eliminar incidencia',
       },
-      error: () => this.toast.error('No se ha podido eliminar la incidencia. Inténtalo de nuevo.'),
-    });
+      this.service.deleteIncidencia(incidencia.id),
+      'Incidencia eliminada.',
+    );
+    if (removed) this.incidencias.update((list) => list.filter(({ id }) => id !== incidencia.id));
   }
 }

@@ -59,6 +59,35 @@
   .field {
     @apply block min-h-13 w-full rounded-lg border-[1.5px] border-edge bg-white px-3.5 py-3 text-[17px] aria-invalid:border-danger;
   }
+  .tab {
+    @apply min-h-11 rounded-lg px-3.5 font-semibold hover:bg-pale aria-pressed:bg-ink aria-pressed:text-white;
+  }
+  .icon-button {
+    @apply grid size-11 shrink-0 place-items-center rounded-lg text-muted hover:bg-pale hover:text-action-dark;
+  }
+  /* En móvil cada fila pasa a ser un bloque y cada celda muestra el nombre de su columna. */
+  .list {
+    @apply w-full text-left;
+    thead {
+      @apply max-md:sr-only;
+    }
+    thead th {
+      @apply h-11 border-b-[1.5px] border-ink px-3 text-sm font-semibold text-muted;
+    }
+    tbody tr {
+      @apply border-b border-line max-md:block max-md:py-3;
+    }
+    tbody :is(th, td) {
+      @apply px-3 py-2 max-md:flex max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-1 md:h-15;
+    }
+    tbody th {
+      @apply font-semibold wrap-anywhere;
+    }
+    td[data-label]::before {
+      @apply text-muted md:hidden;
+      content: attr(data-label);
+    }
+  }
   .field-error {
     @apply mt-1.5 text-[15px] font-medium text-danger;
   }

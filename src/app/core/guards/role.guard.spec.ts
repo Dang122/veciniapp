@@ -36,21 +36,21 @@ describe('roleGuard', () => {
     expect(navigate).toHaveBeenCalledOnceWith(['/error_404']);
   });
 
+  const shell = routes.find((route) => route.path === 'components')!.children!.find((route) => route.path === '')!;
+  const isProtected = (route: Route) =>
+    !!route.canActivate?.includes(roleGuard) && route.data?.['expectedRole'] === 'admin';
+
   it('protege todas las pantallas de administración', () => {
-    const screens = routes.find((route) => route.path === 'components')!.children!;
-    const isProtected = (route: Route) =>
-      !!route.canActivate?.includes(roleGuard) && route.data?.['expectedRole'] === 'admin';
-    expect(screens.filter(isProtected).map((route) => route.path).sort()).toEqual([
+    expect(shell.children!.filter(isProtected).map((route) => route.path).sort()).toEqual([
       'anuncios', 'dashboard', 'incidencias', 'reservas-admin', 'residencias', 'users',
     ]);
-    expect(screens.filter((route) => route.path && !isProtected(route)).map((route) => route.path)).toEqual(['error_404']);
+    expect(shell.children!.filter((route) => !isProtected(route)).map((route) => route.path).sort()).toEqual([
+      'dashboard-user', 'incidencia', 'perfil', 'reserva',
+    ]);
   });
 
-  it('exige sesión en el resto de pantallas', () => {
-    const shell = routes.find((route) => route.path === 'components')!.children!.find((route) => route.path === '')!;
+  it('exige sesión en todas las pantallas', () => {
     expect(shell.canActivate).toEqual([sessionGuard]);
-    expect(shell.children!.map((route) => route.path).sort()).toEqual(['dashboard-user', 'incidencia', 'perfil', 'reserva']);
-
     const enterShell = () => TestBed.runInInjectionContext(() => sessionGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot));
     expect(String(enterShell())).toBe('/auth');
   });

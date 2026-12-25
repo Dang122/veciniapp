@@ -41,7 +41,6 @@ export class EditarUsuarioComponent implements OnInit {
 
   onSubmit(): void {
     if (this.formulario.valid) {
-      console.log(this.formulario.value);
       const id_user = this.user.id
       this.userService.editarUsuario(this.formulario.value,id_user).subscribe(
         () => {

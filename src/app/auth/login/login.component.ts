@@ -32,8 +32,6 @@ email: any;
 
   login(): void {
     if (this.loginForm.valid) {
-      console.log(this.loginForm.value);
-      
       const user = this.loginForm.value;
       this.authService.login(user).subscribe(
         response => {

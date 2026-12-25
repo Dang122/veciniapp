@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { IncidenciasService } from '../../../core/services/incidencias/incidencias.service';
 import { PreviewImagenComponent } from '../modals/preview/preview.component';
-import { Toast } from 'ngx-toastr';
 import Swal from 'sweetalert2';
 interface Imagen {
   url: string;

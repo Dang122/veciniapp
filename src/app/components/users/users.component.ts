@@ -5,9 +5,10 @@ import { NuevoUsuarioComponent } from './modals/nuevo-usuario/nuevo-usuario.comp
 import { EditarUsuarioComponent } from './modals/editar-usuario/editar-usuario.component';
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-users',
-  templateUrl: './users.component.html',
-  styleUrls: ['./users.component.scss']
+    selector: 'app-users',
+    templateUrl: './users.component.html',
+    styleUrls: ['./users.component.scss'],
+    standalone: false
 })
 export class UsersComponent implements OnInit {
   residencias: any;

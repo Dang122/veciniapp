@@ -5,9 +5,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NewIncidenciaComponent } from './modals/new-incidencia/new-incidencia.component';
 import { UsersService } from '../../core/services/users/users.service';
 @Component({
-  selector: 'app-incidencias',
-  templateUrl: './incidencias.component.html',
-  styleUrls: ['./incidencias.component.scss']
+    selector: 'app-incidencias',
+    templateUrl: './incidencias.component.html',
+    styleUrls: ['./incidencias.component.scss'],
+    standalone: false
 })
 export class IncidenciasComponent implements OnInit {
 

@@ -5,9 +5,10 @@ import Swal from 'sweetalert2';
 import { ReservasService } from '../../core/services/reservas/reservas.service';
 import { EspaciosService } from '../../core/services/espacios/espacios.service';
 @Component({
-  selector: 'app-reservas',
-  templateUrl: './reservas.component.html',
-  styleUrls: ['./reservas.component.scss']
+    selector: 'app-reservas',
+    templateUrl: './reservas.component.html',
+    styleUrls: ['./reservas.component.scss'],
+    standalone: false
 })
 export class ReservasComponent implements OnInit {
   reservasForm: FormGroup;

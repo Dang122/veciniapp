@@ -12,9 +12,10 @@ export interface Ad {
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UsersService } from '../../../core/services/users/users.service';
 @Component({
-  selector: 'app-edit-anuncio',
-  templateUrl: './edit-anuncio.component.html',
-  styleUrls: ['./edit-anuncio.component.scss']
+    selector: 'app-edit-anuncio',
+    templateUrl: './edit-anuncio.component.html',
+    styleUrls: ['./edit-anuncio.component.scss'],
+    standalone: false
 })
 export class EditAnuncioComponent implements OnInit {
   @Input() ad: any;

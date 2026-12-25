@@ -6,9 +6,10 @@ import Swal from 'sweetalert2';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UsersService } from '../../../../core/services/users/users.service';
 @Component({
-  selector: 'app-new-incidencia',
-  templateUrl: './new-incidencia.component.html',
-  styleUrls: ['./new-incidencia.component.scss']
+    selector: 'app-new-incidencia',
+    templateUrl: './new-incidencia.component.html',
+    styleUrls: ['./new-incidencia.component.scss'],
+    standalone: false
 })
 export class NewIncidenciaComponent implements OnInit {
   incidenceForm: FormGroup;

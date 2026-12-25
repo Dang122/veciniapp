@@ -8,9 +8,10 @@ import { EditarResidenciaComponent } from './editar-residencia/editar-residencia
  // Ajusta según la ubicación de tu servicio
 
 @Component({
-  selector: 'app-residencias',
-  templateUrl: './residencias.component.html',
-  styleUrls: ['./residencias.component.css']
+    selector: 'app-residencias',
+    templateUrl: './residencias.component.html',
+    styleUrls: ['./residencias.component.css'],
+    standalone: false
 })
 export class ResidenciasComponent implements OnInit {
   residenciaForm: FormGroup;

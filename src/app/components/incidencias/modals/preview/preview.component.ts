@@ -3,9 +3,10 @@ import { IncidenciasService } from '../../../../core/services/incidencias/incide
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 declare var $: any;
 @Component({
-  selector: 'app-preview-imagen',
-  templateUrl: './preview.component.html',
-  styleUrls: ['./preview.component.scss']
+    selector: 'app-preview-imagen',
+    templateUrl: './preview.component.html',
+    styleUrls: ['./preview.component.scss'],
+    standalone: false
 })
 
 export class PreviewImagenComponent implements OnInit {

@@ -12,9 +12,10 @@ export interface Ad {
   residencias : any;
 }
 @Component({
-  selector: 'app-new-anuncio',
-  templateUrl: './new-anuncio.component.html',
-  styleUrls: ['./new-anuncio.component.scss']
+    selector: 'app-new-anuncio',
+    templateUrl: './new-anuncio.component.html',
+    styleUrls: ['./new-anuncio.component.scss'],
+    standalone: false
 })
 export class NewAnuncioComponent implements OnInit {
   files: File[] = [];

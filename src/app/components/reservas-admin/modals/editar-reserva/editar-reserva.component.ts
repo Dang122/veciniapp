@@ -6,9 +6,10 @@ import { UsersService } from '../../../../core/services/users/users.service';
 import { EspaciosService } from '../../../../core/services/espacios/espacios.service';
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-editar-reserva',
-  templateUrl: './editar-reserva.component.html',
-  styleUrls: ['./editar-reserva.component.css']
+    selector: 'app-editar-reserva',
+    templateUrl: './editar-reserva.component.html',
+    styleUrls: ['./editar-reserva.component.css'],
+    standalone: false
 })
 export class EditarReservaComponent implements OnInit {
   @Input() reserva: any;

@@ -8,9 +8,10 @@ import { EditarEspacioComponent } from './modals/editar-espacio/editar-espacio.c
 import Swal from 'sweetalert2';
 import { EditarReservaComponent } from './modals/editar-reserva/editar-reserva.component';
 @Component({
-  selector: 'app-reservas-admin',
-  templateUrl: './reservas-admin.component.html',
-  styleUrls: ['./reservas-admin.component.scss']
+    selector: 'app-reservas-admin',
+    templateUrl: './reservas-admin.component.html',
+    styleUrls: ['./reservas-admin.component.scss'],
+    standalone: false
 })
 export class ReservasAdminComponent implements OnInit {
   reservas: any[] = [];

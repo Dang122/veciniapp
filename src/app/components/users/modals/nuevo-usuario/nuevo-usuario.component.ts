@@ -4,9 +4,10 @@ import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } 
 import { UsersService } from '../../../../core/services/users/users.service';
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-nuevo-usuario',
-  templateUrl: './nuevo-usuario.component.html',
-  styleUrls: ['./nuevo-usuario.component.scss']
+    selector: 'app-nuevo-usuario',
+    templateUrl: './nuevo-usuario.component.html',
+    styleUrls: ['./nuevo-usuario.component.scss'],
+    standalone: false
 })
 export class NuevoUsuarioComponent implements OnInit {
   public formulario: FormGroup;

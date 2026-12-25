@@ -5,9 +5,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UsersService } from '../../../../core/services/users/users.service';
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-new-espacio',
-  templateUrl: './new-espacio.component.html',
-  styleUrls: ['./new-espacio.component.css']
+    selector: 'app-new-espacio',
+    templateUrl: './new-espacio.component.html',
+    styleUrls: ['./new-espacio.component.css'],
+    standalone: false
 })
 export class NewEspacioComponent implements OnInit {
   espacioForm: FormGroup;

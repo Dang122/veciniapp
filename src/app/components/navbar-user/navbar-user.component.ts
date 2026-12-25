@@ -5,9 +5,10 @@ import { PerfilComponent } from '../navbar/perfil/perfil.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-navbar-user',
-  templateUrl: './navbar-user.component.html',
-  styleUrls: ['./navbar-user.component.scss']
+    selector: 'app-navbar-user',
+    templateUrl: './navbar-user.component.html',
+    styleUrls: ['./navbar-user.component.scss'],
+    standalone: false
 })
 export class NavbarUserComponent implements OnInit {
 

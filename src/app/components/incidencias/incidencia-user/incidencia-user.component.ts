@@ -3,9 +3,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { IncidenciasService } from '../../../core/services/incidencias/incidencias.service';
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-incidencia-user',
-  templateUrl: './incidencia-user.component.html',
-  styleUrls: ['./incidencia-user.component.scss']
+    selector: 'app-incidencia-user',
+    templateUrl: './incidencia-user.component.html',
+    styleUrls: ['./incidencia-user.component.scss'],
+    standalone: false
 })
 export class IncidenciaUserComponent implements OnInit {
   files: File[] = [];

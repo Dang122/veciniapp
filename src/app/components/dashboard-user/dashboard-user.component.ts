@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { AnunciosService } from '../../core/services/anuncios/anuncios.service';
 import { Observable, forkJoin, tap } from 'rxjs';
 @Component({
-  selector: 'app-dashboard-user',
-  templateUrl: './dashboard-user.component.html',
-  styleUrls: ['./dashboard-user.component.scss']
+    selector: 'app-dashboard-user',
+    templateUrl: './dashboard-user.component.html',
+    styleUrls: ['./dashboard-user.component.scss'],
+    standalone: false
 })
 export class DashboardUserComponent implements OnInit {
   anuncios : any[] = [];

@@ -14,9 +14,10 @@ export interface Ad {
 }
 
 @Component({
-  selector: 'app-anuncios',
-  templateUrl: './anuncios.component.html',
-  styleUrls: ['./anuncios.component.scss']
+    selector: 'app-anuncios',
+    templateUrl: './anuncios.component.html',
+    styleUrls: ['./anuncios.component.scss'],
+    standalone: false
 })
 export class AnunciosComponent implements OnInit {
   ads: Ad[] = [];

@@ -5,9 +5,10 @@ import { ResidenciasService } from '../../../core/services/residencias/residenci
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-editar-residencia',
-  templateUrl: './editar-residencia.component.html',
-  styleUrls: ['./editar-residencia.component.css']
+    selector: 'app-editar-residencia',
+    templateUrl: './editar-residencia.component.html',
+    styleUrls: ['./editar-residencia.component.css'],
+    standalone: false
 })
 export class EditarResidenciaComponent implements OnInit {
   residenciaForm: FormGroup;

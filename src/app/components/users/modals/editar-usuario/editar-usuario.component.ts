@@ -4,9 +4,10 @@ import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } 
 import { UsersService } from '../../../../core/services/users/users.service';
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-editar-usuario',
-  templateUrl: './editar-usuario.component.html',
-  styleUrls: ['./editar-usuario.component.scss']
+    selector: 'app-editar-usuario',
+    templateUrl: './editar-usuario.component.html',
+    styleUrls: ['./editar-usuario.component.scss'],
+    standalone: false
 })
 export class EditarUsuarioComponent implements OnInit {
   formulario: FormGroup;

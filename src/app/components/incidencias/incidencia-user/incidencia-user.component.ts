@@ -1,19 +1,25 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { IncidenciasService } from '../../../core/services/incidencias/incidencias.service';
 import Swal from 'sweetalert2';
+import { NavbarUserComponent } from '../../navbar-user/navbar-user.component';
+import { NgxDropzoneModule } from 'ngx-dropzone';
+import { DatePipe } from '@angular/common';
 @Component({
     selector: 'app-incidencia-user',
     templateUrl: './incidencia-user.component.html',
     styleUrls: ['./incidencia-user.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarUserComponent, ReactiveFormsModule, NgxDropzoneModule, DatePipe]
 })
 export class IncidenciaUserComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private incidenceService = inject(IncidenciasService);
+
   files: File[] = [];
   incidenceForm: FormGroup;
   incidencias : any[] = [];
-  constructor( private fb: FormBuilder, private incidenceService: IncidenciasService) {
+  constructor() {
     this.incidenceForm = this.fb.group({
       description: ['', Validators.required]
     });

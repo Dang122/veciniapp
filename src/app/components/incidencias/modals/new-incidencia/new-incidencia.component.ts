@@ -1,22 +1,28 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { IncidenciasService } from '../../../../core/services/incidencias/incidencias.service';
 import Swal from 'sweetalert2';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UsersService } from '../../../../core/services/users/users.service';
+import { NgxDropzoneModule } from 'ngx-dropzone';
 @Component({
     selector: 'app-new-incidencia',
     templateUrl: './new-incidencia.component.html',
     styleUrls: ['./new-incidencia.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgxDropzoneModule]
 })
 export class NewIncidenciaComponent implements OnInit {
+  activeModal = inject(NgbActiveModal);
+  private fb = inject(FormBuilder);
+  private incidenceService = inject(IncidenciasService);
+  private userService = inject(UsersService);
+
   incidenceForm: FormGroup;
   files: File[] = [];
   residencias: any;
-  constructor(public activeModal: NgbActiveModal,private fb: FormBuilder, private incidenceService: IncidenciasService,private userService : UsersService) {
+  constructor() {
     this.incidenceForm = this.fb.group({
       description: ['', Validators.required],
       residencia: ['',Validators.required]

@@ -1,17 +1,21 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AnunciosService } from '../../core/services/anuncios/anuncios.service';
 import { Observable, forkJoin, tap } from 'rxjs';
+import { NavbarUserComponent } from '../navbar-user/navbar-user.component';
+import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
 @Component({
     selector: 'app-dashboard-user',
     templateUrl: './dashboard-user.component.html',
     styleUrls: ['./dashboard-user.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarUserComponent, RouterLink, DatePipe]
 })
 export class DashboardUserComponent implements OnInit {
+  private anunciosService = inject(AnunciosService);
+
   anuncios : any[] = [];
   imagenes : any[] = []
-  constructor(private anunciosService : AnunciosService) { }
 
   ngOnInit() {
     this.getAnuncios();

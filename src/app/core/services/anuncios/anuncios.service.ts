@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { TEST_URL_API } from '../../../../enviroments/enviroments';
 import { Observable, catchError, throwError } from 'rxjs';
@@ -6,8 +6,8 @@ import { Observable, catchError, throwError } from 'rxjs';
   providedIn: 'root'
 })
 export class AnunciosService {
+private http = inject(HttpClient);
 
-constructor(private http : HttpClient) { }
 
 private handleError(error: any): Observable<never> {
   console.error('Error occurred:', error);

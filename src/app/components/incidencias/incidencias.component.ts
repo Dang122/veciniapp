@@ -1,17 +1,23 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { IncidenciasService } from '../../core/services/incidencias/incidencias.service';
 import Swal from 'sweetalert2';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NewIncidenciaComponent } from './modals/new-incidencia/new-incidencia.component';
 import { UsersService } from '../../core/services/users/users.service';
+import { NavbarComponent } from '../navbar/navbar.component';
+import { SidebarComponent } from './sidebar/sidebar.component';
 @Component({
     selector: 'app-incidencias',
     templateUrl: './incidencias.component.html',
     styleUrls: ['./incidencias.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarComponent, SidebarComponent]
 })
 export class IncidenciasComponent implements OnInit {
+  private incidenciasService = inject(IncidenciasService);
+  private modalService = inject(NgbModal);
+  private userService = inject(UsersService);
+
 
   incidencias : any[] = [];
   incidenciaSelect : any;
@@ -20,7 +26,6 @@ export class IncidenciasComponent implements OnInit {
   completadas: number = 0;
   usuarios: any;
   residencias: any;
-  constructor(private incidenciasService : IncidenciasService,private modalService: NgbModal,private userService: UsersService) { }
 
   ngOnInit() {
     this.getResidencia();

@@ -1,18 +1,23 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import Swal from 'sweetalert2';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UsersService } from '../../../core/services/users/users.service';
 @Component({
     selector: 'app-change-password',
     templateUrl: './change-password.component.html',
     styleUrls: ['./change-password.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule]
 })
 export class ChangePasswordComponent implements OnInit {
+  private usersService = inject(UsersService);
+  private fb = inject(FormBuilder);
+  activeModal = inject(NgbActiveModal);
+  private modalService = inject(NgbModal);
+
   cambioContrasenaForm: FormGroup;
-  constructor(private usersService : UsersService,private fb : FormBuilder, public activeModal: NgbActiveModal, private modalService : NgbModal) {
+  constructor() {
     this.cambioContrasenaForm = this.fb.group({
       contrasenaActual: ['', Validators.required],
       nuevaContrasena: ['', [Validators.required, Validators.minLength(6)]],

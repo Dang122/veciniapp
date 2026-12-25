@@ -1,19 +1,22 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { UsersService } from '../../core/services/users/users.service';
 import { PerfilComponent } from '../navbar/perfil/perfil.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SafeUrlPipe } from '../incidencias/sidebar/safeUrl.pipe';
 
 @Component({
     selector: 'app-navbar-user',
     templateUrl: './navbar-user.component.html',
     styleUrls: ['./navbar-user.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterLink, SafeUrlPipe]
 })
 export class NavbarUserComponent implements OnInit {
+  private router = inject(Router);
+  private usersService = inject(UsersService);
+  private modalService = inject(NgbModal);
 
-  constructor(private router: Router,private usersService: UsersService, private modalService : NgbModal) { }
   nombreUsuario : any;
   urlFoto: any;
   optionsOpen = false;

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AnunciosService } from '../../../core/services/anuncios/anuncios.service';
 import Swal from 'sweetalert2';
@@ -9,21 +9,26 @@ export interface Ad {
   fecha_publicacion: Date;
   residencia: any;
 }
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UsersService } from '../../../core/services/users/users.service';
 @Component({
     selector: 'app-edit-anuncio',
     templateUrl: './edit-anuncio.component.html',
     styleUrls: ['./edit-anuncio.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule]
 })
 export class EditAnuncioComponent implements OnInit {
+  activeModal = inject(NgbActiveModal);
+  private fb = inject(FormBuilder);
+  private AnunciosService = inject(AnunciosService);
+  private userService = inject(UsersService);
+
   @Input() ad: any;
   editAdForm: FormGroup;
   @Output() passEntry: EventEmitter<Ad> = new EventEmitter();
   residencias: any;
-  constructor(public activeModal: NgbActiveModal,private fb: FormBuilder, private AnunciosService: AnunciosService, private userService : UsersService) { 
+  constructor() { 
     this.editAdForm = this.fb.group({
       titulo: ["", Validators.required],
       contenido: ["", Validators.required],

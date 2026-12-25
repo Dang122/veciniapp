@@ -1,11 +1,11 @@
 # VeciniApp
 
 Aplicación web para comunidades de vecinos: anuncios, incidencias y reservas de espacios comunes.
-Angular 17 con Bootstrap 5. La API está en otro repositorio, `backend-veciniapp`.
+Angular 22 con Bootstrap 5. La API está en otro repositorio, `backend-veciniapp`.
 
 ## Puesta en marcha
 
-Requiere Node 18.13 o 20.9 en adelante (22 o superior si también se ejecuta el backend).
+Requiere Node 22.22.3, 24.15 o 26 en adelante.
 
 ```bash
 npm ci --legacy-peer-deps

@@ -1,7 +1,7 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EspaciosService } from '../../../../core/services/espacios/espacios.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UsersService } from '../../../../core/services/users/users.service';
 import Swal from 'sweetalert2';
 @Component({
@@ -9,13 +9,18 @@ import Swal from 'sweetalert2';
     templateUrl: './editar-espacio.component.html',
     styleUrls: ['./editar-espacio.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule]
 })
 export class EditarEspacioComponent implements OnInit {
+  activeModal = inject(NgbActiveModal);
+  private espaciosService = inject(EspaciosService);
+  private fb = inject(FormBuilder);
+  private userService = inject(UsersService);
+
   espacioForm: FormGroup;
   residencias: any[] = [];
   @Input() espacio : any;
-  constructor(public activeModal : NgbActiveModal, private espaciosService: EspaciosService, private fb: FormBuilder,private userService: UsersService) { 
+  constructor() { 
     this.espacioForm = this.fb.group({
       id: [''],
       nombre: ['', Validators.required],

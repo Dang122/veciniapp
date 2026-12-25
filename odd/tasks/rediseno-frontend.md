@@ -15,10 +15,10 @@ Una rama y un PR por fase (feature actual: test/red-de-seguridad). Tests: `npm t
 
 ## Tasks
 - T1 S1 tests (inline) - hecho: RED 17/18 fallaban; GREEN 77/77 y build correcto
-- T2 S2 Angular y dependencias (inline) - en curso
-- T8 S9 Angular moderno (inline) - pendiente de T2. Los signals se introducen al reescribir cada pantalla (T5 y T6)
-- T3 S3 maquetas - pendiente de T8; las aprueba el usuario
-- T4 S4 base común - pendiente de T3
+- T2 S2 Angular y dependencias (inline) - hecho: c7b7d35 a ed03844, 77/77 y build en cada salto (18, 19, 20, 21 y 22)
+- T8 S9 Angular moderno (inline) - hecho: rama refactor/standalone, 77/77, build y las 10 pantallas revisadas en Chrome contra el backend local. Los signals se introducen al reescribir cada pantalla (T5 y T6)
+- T3 S3 maquetas - hecho y aprobado: https://claude.ai/artifact/DJA6hg2Adn14f7gdf4rT67
+- T4 S4 base común (inline) - siguiente
 - T5 S5 vecino - pendiente de T4
 - T6 S6 administración - pendiente de T4
 - T7 S7 cierre - pendiente de T5 y T6
@@ -31,3 +31,6 @@ Una rama y un PR por fase (feature actual: test/red-de-seguridad). Tests: `npm t
 - Errores ya existentes, a corregir al migrar cada pantalla: al borrar una incidencia (admin) los contadores se calculan antes de quitarla; `getResidenciaName`, `getUsuarioName` y `getEspacioName` fallan si la lista principal llega antes que la auxiliar.
 - L3 (2026-12-25): "otra cosa que tambien quiero cambiar es la estrutura de componentes en su momentos lo hice por modulos pero lo quiero cambiar todo a angular moderno"
 - L4 (2026-12-25), comentarios al plan: "¿Los vecinos entran sobre todo desde el móvil?" -> "Si"; "¿Mantenemos el logo y el azul, o también cambia la marca?" -> "si", interpretado como mantenerlos.
+- L5 (2026-12-25), sobre las maquetas: "me gusta la maqueta".
+- Identidad: Barlow; tinta #1b2e35; azul #0d6efd (logo y cabecera) y #0a5bd3 (botones y enlaces); #bfd8ff y #eef4ff; barra oscura de 10px como remate.
+- `provideZoneChangeDetection()` sigue en `app.config.ts` hasta que todas las pantallas usen signals (cierre, T7).

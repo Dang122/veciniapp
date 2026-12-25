@@ -1,6 +1,6 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ReservasService } from '../../../../core/services/reservas/reservas.service';
 import { UsersService } from '../../../../core/services/users/users.service';
 import { EspaciosService } from '../../../../core/services/espacios/espacios.service';
@@ -10,17 +10,21 @@ import Swal from 'sweetalert2';
     templateUrl: './editar-reserva.component.html',
     styleUrls: ['./editar-reserva.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule]
 })
 export class EditarReservaComponent implements OnInit {
+  activeModal = inject(NgbActiveModal);
+  private fb = inject(FormBuilder);
+  private espaciosService = inject(EspaciosService);
+  private reservasService = inject(ReservasService);
+  private userService = inject(UsersService);
+
   @Input() reserva: any;
 
   editReservaForm: FormGroup;
   vecinos: any;
   espacios: any;
-  constructor(public activeModal: NgbActiveModal,
-    private fb: FormBuilder,
-    private espaciosService : EspaciosService, private reservasService : ReservasService,private userService : UsersService) { this.editReservaForm = this.fb.group({
+  constructor() { this.editReservaForm = this.fb.group({
       id: [''],
       espacio: ['', Validators.required],
       vecino: ['', Validators.required],

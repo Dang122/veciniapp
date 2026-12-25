@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { TEST_URL_API } from '../../../../enviroments/enviroments';
 import { Observable, catchError, throwError } from 'rxjs';
@@ -6,8 +6,8 @@ import { Observable, catchError, throwError } from 'rxjs';
   providedIn: 'root'
 })
 export class IncidenciasService {
+private http = inject(HttpClient);
 
-constructor(private http : HttpClient) { }
 
 getIncidencias() : Observable <any>{
   return this.http.get(`${TEST_URL_API}/incidencias/`).pipe(

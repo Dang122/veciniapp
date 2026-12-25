@@ -1,10 +1,12 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AnunciosService } from '../../core/services/anuncios/anuncios.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NewAnuncioComponent } from './new-anuncio/new-anuncio.component';
 import { EditAnuncioComponent } from './edit-anuncio/edit-anuncio.component';
 import Swal from 'sweetalert2';
 import { UsersService } from '../../core/services/users/users.service';
+import { NavbarComponent } from '../navbar/navbar.component';
+import { DatePipe } from '@angular/common';
 export interface Ad {
   id: number;
   titulo: string;
@@ -18,14 +20,16 @@ export interface Ad {
     templateUrl: './anuncios.component.html',
     styleUrls: ['./anuncios.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NavbarComponent, DatePipe]
 })
 export class AnunciosComponent implements OnInit {
+  private adService = inject(AnunciosService);
+  private modalService = inject(NgbModal);
+  private userService = inject(UsersService);
+
   ads: Ad[] = [];
   anunciosFiltrados: Ad[] = []; // Lista de anuncios filtrados
   residencias: any;
-
-  constructor(private adService: AnunciosService, private modalService: NgbModal,private userService : UsersService) { }
 
   ngOnInit() {
     this.loadAds();

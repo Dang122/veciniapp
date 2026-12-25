@@ -1,7 +1,7 @@
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { api, signIn, signOut } from '../../testing/helpers';
+import { api, setupComponents, signIn, signOut } from '../../testing/helpers';
 import { AnunciosService } from './anuncios/anuncios.service';
 import { AuthService } from './auth.service';
 import { EspaciosService } from './espacios/espacios.service';
@@ -9,7 +9,6 @@ import { IncidenciasService } from './incidencias/incidencias.service';
 import { ReservasService } from './reservas/reservas.service';
 import { ResidenciasService } from './residencias/residencias.service';
 import { UsersService } from './users/users.service';
-import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 // Rutas y métodos acordados con backend-veciniapp: si uno cambia, debe cambiar en los dos proyectos.
 describe('Contrato con la API', () => {
@@ -73,8 +72,7 @@ describe('Contrato con la API', () => {
 
   beforeEach(() => {
     signIn();
-    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()] });
-    http = TestBed.inject(HttpTestingController);
+    http = setupComponents();
   });
   afterEach(() => {
     http.verify();

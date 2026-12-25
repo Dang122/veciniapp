@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
@@ -8,9 +8,13 @@ import { Router } from '@angular/router';
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule]
 })
 export class LoginComponent implements OnInit {
+private authService = inject(AuthService);
+private fb = inject(FormBuilder);
+private router = inject(Router);
+
 public loginForm: FormGroup;
 public show: boolean = false;
 public errorMessage: string = '';
@@ -19,10 +23,7 @@ email: any;
 
 @ViewChild('passwordInput') passwordInput!: ElementRef;
 
-  constructor( 
-    private authService : AuthService,
-    private fb: FormBuilder, 
-    private router: Router) { 
+  constructor() { 
       this.loginForm = this.fb.group({
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6)]]

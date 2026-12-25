@@ -1,9 +1,10 @@
-import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AnunciosService } from '../../../core/services/anuncios/anuncios.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { UsersService } from '../../../core/services/users/users.service';
+import { NgxDropzoneModule } from 'ngx-dropzone';
 export interface Ad {
   id: number;
   titulo: string;
@@ -16,14 +17,19 @@ export interface Ad {
     templateUrl: './new-anuncio.component.html',
     styleUrls: ['./new-anuncio.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgxDropzoneModule]
 })
 export class NewAnuncioComponent implements OnInit {
+  activeModal = inject(NgbActiveModal);
+  private fb = inject(FormBuilder);
+  private AnunciosService = inject(AnunciosService);
+  private userService = inject(UsersService);
+
   files: File[] = [];
   newAdForm: FormGroup;
   residencias : any;
   @Output() passEntry: EventEmitter<Ad> = new EventEmitter();
-  constructor(public activeModal: NgbActiveModal,private fb: FormBuilder, private AnunciosService: AnunciosService,private userService : UsersService) {
+  constructor() {
     this.newAdForm = this.fb.group({
       titulo: ['', Validators.required],
       contenido: ['', Validators.required],

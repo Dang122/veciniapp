@@ -6,12 +6,14 @@
     </div>
     <div class="sidebar-actions" (click)="$event.stopPropagation()">
       <button class="options-btn" (click)="toggleOptions()"><i class="bi bi-three-dots-vertical"></i></button>
-      <div class="options-menu" *ngIf="optionsOpen">
-        <ul>
-          <li (click)="deleteIncidencia()">Eliminar</li>
-          <li (click)="close()">Cerrar</li>
-        </ul>
-      </div>
+      @if (optionsOpen) {
+        <div class="options-menu">
+          <ul>
+            <li (click)="deleteIncidencia()">Eliminar</li>
+            <li (click)="close()">Cerrar</li>
+          </ul>
+        </div>
+      }
     </div>
   </div>
   <div class="sidebar-body">
@@ -24,27 +26,37 @@
       </div>
       <div class="descripcion">
         <h6 class="fw-bold">Descripción:</h6>
-        <div *ngIf="!isEditing">
-          <p (click)="enableEditing()">{{ incidencia.descripcion }}</p>
-        </div>
-        <div *ngIf="isEditing">
-          <textarea [(ngModel)]="incidencia.descripcion" (blur)="saveDescription()" rows="3" class="form-control"></textarea>
-        </div>
+        @if (!isEditing) {
+          <div>
+            <p (click)="enableEditing()">{{ incidencia.descripcion }}</p>
+          </div>
+        }
+        @if (isEditing) {
+          <div>
+            <textarea [(ngModel)]="incidencia.descripcion" (blur)="saveDescription()" rows="3" class="form-control"></textarea>
+          </div>
+        }
       </div>
     </div>
     <div class="sidebar-block add-new">
       <h6 class="fw-bold">Imágenes:</h6>
       <div>
         <ul class="image-list">
-          <li *ngFor="let imagen of imagenes"
+          @for (imagen of imagenes; track imagen) {
+            <li
               [class.selected]="imagenesSeleccionadas.has(imagen)"
               class="image-item" (dblclick)="abrirModal(imagen)"  (click)="clickImagenn(imagen)">
-            <img [src]="imagen.url | safeUrl" class="image" alt="Imagen" >
-          </li>
+              <img [src]="imagen.url | safeUrl" class="image" alt="Imagen" >
+            </li>
+          }
         </ul>
       </div>
-      <button *ngIf="imagenesSeleccionadas.size > 0" class="btn btn-danger" (click)="eliminarImagenesSeleccionadas()">Eliminar imagenes</button>
+      @if (imagenesSeleccionadas.size > 0) {
+        <button class="btn btn-danger" (click)="eliminarImagenesSeleccionadas()">Eliminar imagenes</button>
+      }
 
     </div>
-</div>
-<div class="sidebar-overlay" *ngIf="isActive" (click)="close()"></div>
+  </div>
+  @if (isActive) {
+    <div class="sidebar-overlay" (click)="close()"></div>
+  }

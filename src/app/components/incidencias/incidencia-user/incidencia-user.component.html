@@ -25,9 +25,11 @@
                     <h6>Suelta las imágenes aquí o haz clic para subir.</h6>
                   </div>
                 </ngx-dropzone-label>
-                <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
-                  <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
-                </ngx-dropzone-preview>
+                @for (f of files; track f) {
+                  <ngx-dropzone-preview [removable]="true" (removed)="onRemove(f)">
+                    <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+                  </ngx-dropzone-preview>
+                }
               </ngx-dropzone>
             </div>
             <button type="submit" class="btn btn-success mt-3" >
@@ -53,17 +55,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let incidence of incidencias">
-                <td>{{ incidence.descripcion }}</td>
-                <td>{{ incidence.estado }}</td>
-                <td>{{ incidence.fecha | date }}</td>
-                <td>
-                  <button class="btn btn-danger btn-sm" (click)="eliminarIncidencia(incidence.id)">Eliminar</button>
-                </td>
-              </tr>
-              <tr *ngIf="incidencias.length === 0">
-                <td colspan="5" class="text-center">No hay incidencias creadas.</td>
-              </tr>
+              @for (incidence of incidencias; track incidence) {
+                <tr>
+                  <td>{{ incidence.descripcion }}</td>
+                  <td>{{ incidence.estado }}</td>
+                  <td>{{ incidence.fecha | date }}</td>
+                  <td>
+                    <button class="btn btn-danger btn-sm" (click)="eliminarIncidencia(incidence.id)">Eliminar</button>
+                  </td>
+                </tr>
+              }
+              @if (incidencias.length === 0) {
+                <tr>
+                  <td colspan="5" class="text-center">No hay incidencias creadas.</td>
+                </tr>
+              }
             </tbody>
           </table>
         </div>

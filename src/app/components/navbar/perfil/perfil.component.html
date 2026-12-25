@@ -6,23 +6,29 @@
   <div class="mb-3">
     <label for="nombre" class="form-label">Nombre</label>
     <input type="text" id="nombre" formControlName="nombre" class="form-control">
-    <div *ngIf="perfilForm.get('nombre')?.invalid && perfilForm.get('nombre')?.touched" class="text-danger">
-      Nombre es requerido.
-    </div>
+    @if (perfilForm.get('nombre')?.invalid && perfilForm.get('nombre')?.touched) {
+      <div class="text-danger">
+        Nombre es requerido.
+      </div>
+    }
   </div>
   <div class="mb-3">
     <label for="apellidos" class="form-label">Apellidos</label>
     <input type="text" id="apellidos" formControlName="apellidos" class="form-control">
-    <div *ngIf="perfilForm.get('apellidos')?.invalid && perfilForm.get('apellidos')?.touched" class="text-danger">
-      Apellidos son requeridos.
-    </div>
+    @if (perfilForm.get('apellidos')?.invalid && perfilForm.get('apellidos')?.touched) {
+      <div class="text-danger">
+        Apellidos son requeridos.
+      </div>
+    }
   </div>
   <div class="mb-3">
     <label for="email" class="form-label">Email</label>
     <input type="email" id="email" formControlName="email" class="form-control">
-    <div *ngIf="perfilForm?.get('email')?.invalid && perfilForm.get('email')?.touched" class="text-danger">
-      Email no es válido.
-    </div>
+    @if (perfilForm?.get('email')?.invalid && perfilForm.get('email')?.touched) {
+      <div class="text-danger">
+        Email no es válido.
+      </div>
+    }
   </div>
   <div class="mb-3">
     <label for="telefono" class="form-label">Teléfono</label>
@@ -41,16 +47,18 @@
           <h6>Suelta las imágenes aquí o haz clic para subir.</h6>
         </div>
       </ngx-dropzone-label>
-      <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
-        <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
-      </ngx-dropzone-preview>
-    </ngx-dropzone> 
-    
+      @for (f of files; track f) {
+        <ngx-dropzone-preview [removable]="true" (removed)="onRemove(f)">
+          <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+        </ngx-dropzone-preview>
+      }
+    </ngx-dropzone>
+
   </div>
   <div class="mb-3">
     <button type="button"  class="btn btn-warning" (click)="abrirModal()" >Modificar Contraseña</button>
   </div>
-  
+
   <!-- Añadir más campos según sea necesario -->
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="activeModal.dismiss('Cancel click')">Cerrar</button>

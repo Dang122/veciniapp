@@ -1,6 +1,4 @@
 @import 'tailwindcss';
-/* Choca con el menú de Bootstrap en las pantallas antiguas. */
-@source not inline('collapse');
 
 @theme {
   --font-sans: 'Barlow', sans-serif;

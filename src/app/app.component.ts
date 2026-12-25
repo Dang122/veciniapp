@@ -4,8 +4,7 @@ import { Toasts } from './shared/ui/toast';
 
 @Component({
   selector: 'app-root',
-  // Con OnPush, las pantallas antiguas sin signals no se repintan al recibir datos.
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, Toasts],
   template: `<router-outlet /><app-toasts />`,
 })

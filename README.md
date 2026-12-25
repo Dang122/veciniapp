@@ -8,12 +8,9 @@ Angular 22 con Bootstrap 5. La API está en otro repositorio, `backend-veciniapp
 Requiere Node 22.22.3, 24.15 o 26 en adelante.
 
 ```bash
-npm ci --legacy-peer-deps
+npm ci
 npm start        # http://localhost:4200
 ```
-
-`--legacy-peer-deps` es necesario: `@angular/localize` está en 17.3.11 y el resto de Angular en 17.3.9,
-y sin esa opción npm rechaza la instalación.
 
 Por defecto la aplicación llama a la API desplegada en Render. Para usar la API local:
 

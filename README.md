@@ -1,27 +1,55 @@
-# Veciniapp
+# VeciniApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.2.
+Aplicación web para comunidades de vecinos: anuncios, incidencias y reservas de espacios comunes.
+Angular 17 con Bootstrap 5. La API está en otro repositorio, `backend-veciniapp`.
 
-## Development server
+## Puesta en marcha
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Requiere Node 18.13 o 20.9 en adelante (22 o superior si también se ejecuta el backend).
 
-## Code scaffolding
+```bash
+npm install
+npm start        # http://localhost:4200
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Por defecto la aplicación llama a la API desplegada en Render. Para usar la API local:
 
-## Build
+1. Arrancar `backend-veciniapp` siguiendo su README (`http://localhost:3000`).
+2. En `src/enviroments/enviroments.ts`, cambiar `TEST_URL_API` a `http://localhost:3000`, sin barra final.
+   No incluir este cambio en los commits: el build de producción usa el mismo archivo.
+3. Entrar con uno de los usuarios de prueba que indica el README del backend.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Comandos
 
-## Running unit tests
+| Comando | Qué hace |
+| --- | --- |
+| `npm start` | Servidor de desarrollo con recarga automática |
+| `npm run build` | Build de producción en `dist/veciapp` |
+| `npm run watch` | Build de desarrollo que se repite con cada cambio |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | Tests con Karma y Jasmine (necesita Chrome) |
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+**Estado de los tests:** fallan 17 de 18. Los specs son los generados por defecto y no declaran sus
+dependencias (`HttpClient`, `NgbActiveModal`...).
 
-## Running end-to-end tests
+## Pantallas
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Todas cuelgan de `/components`, salvo el login (`/auth`).
 
-## Further help
+| Rol | Ruta | Contenido |
+| --- | --- | --- |
+| `admin` | `dashboard` | Inicio de administración |
+| `admin` | `users` | Usuarios |
+| `admin` | `residencias` | Residencias |
+| `admin` | `anuncios` | Anuncios |
+| `admin` | `incidencias` | Incidencias y su estado |
+| `admin` | `reservas-admin` | Espacios comunes y reservas |
+| `user` | `dashboard-user` | Inicio del vecino |
+| `user` | `incidencia` | Incidencias propias |
+| `user` | `reserva` | Reservar un espacio y ver reservas anteriores |
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Sesión
+
+El login guarda en `localStorage` el token (`token`) y los datos del usuario (`auth_user`).
+Un interceptor añade el token a cada petición a la API y vuelve al login cuando la sesión caduca (3 horas).
+
+Para trabajar en el código, ver [AGENTS.md](AGENTS.md).

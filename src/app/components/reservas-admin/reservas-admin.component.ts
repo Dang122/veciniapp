@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { EspaciosService } from '../../core/services/espacios/espacios.service';
 import { ReservasService } from '../../core/services/reservas/reservas.service';
 import { UsersService } from '../../core/services/users/users.service';
@@ -11,6 +11,7 @@ import { EditarReservaComponent } from './modals/editar-reserva/editar-reserva.c
     selector: 'app-reservas-admin',
     templateUrl: './reservas-admin.component.html',
     styleUrls: ['./reservas-admin.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReservasAdminComponent implements OnInit {

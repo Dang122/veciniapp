@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IncidenciasService } from '../../core/services/incidencias/incidencias.service';
 import Swal from 'sweetalert2';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -8,6 +8,7 @@ import { UsersService } from '../../core/services/users/users.service';
     selector: 'app-incidencias',
     templateUrl: './incidencias.component.html',
     styleUrls: ['./incidencias.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IncidenciasComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ResidenciasService } from '../../../core/services/residencias/residencias.service';
@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
     selector: 'app-editar-residencia',
     templateUrl: './editar-residencia.component.html',
     styleUrls: ['./editar-residencia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditarResidenciaComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { UsersService } from '../../core/services/users/users.service';
 import { PerfilComponent } from '../navbar/perfil/perfil.component';
@@ -8,6 +8,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-navbar-user',
     templateUrl: './navbar-user.component.html',
     styleUrls: ['./navbar-user.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NavbarUserComponent implements OnInit {

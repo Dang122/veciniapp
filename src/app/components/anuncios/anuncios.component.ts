@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AnunciosService } from '../../core/services/anuncios/anuncios.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NewAnuncioComponent } from './new-anuncio/new-anuncio.component';
@@ -17,6 +17,7 @@ export interface Ad {
     selector: 'app-anuncios',
     templateUrl: './anuncios.component.html',
     styleUrls: ['./anuncios.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnunciosComponent implements OnInit {

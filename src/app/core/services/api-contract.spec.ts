@@ -9,7 +9,7 @@ import { IncidenciasService } from './incidencias/incidencias.service';
 import { ReservasService } from './reservas/reservas.service';
 import { ResidenciasService } from './residencias/residencias.service';
 import { UsersService } from './users/users.service';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 // Rutas y métodos acordados con backend-veciniapp: si uno cambia, debe cambiar en los dos proyectos.
 describe('Contrato con la API', () => {
@@ -73,7 +73,7 @@ describe('Contrato con la API', () => {
 
   beforeEach(() => {
     signIn();
-    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()] });
     http = TestBed.inject(HttpTestingController);
   });
   afterEach(() => {

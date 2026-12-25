@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ReservasService } from '../../../../core/services/reservas/reservas.service';
@@ -9,6 +9,7 @@ import Swal from 'sweetalert2';
     selector: 'app-editar-reserva',
     templateUrl: './editar-reserva.component.html',
     styleUrls: ['./editar-reserva.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditarReservaComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ResidenciasService } from '../../core/services/residencias/residencias.service';
 import { UsersService } from '../../core/services/users/users.service';
@@ -11,6 +11,7 @@ import { EditarResidenciaComponent } from './editar-residencia/editar-residencia
     selector: 'app-residencias',
     templateUrl: './residencias.component.html',
     styleUrls: ['./residencias.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResidenciasComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, SimpleChanges, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Input, SimpleChanges, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { IncidenciasService } from '../../../../core/services/incidencias/incidencias.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 declare var $: any;
@@ -6,6 +6,7 @@ declare var $: any;
     selector: 'app-preview-imagen',
     templateUrl: './preview.component.html',
     styleUrls: ['./preview.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

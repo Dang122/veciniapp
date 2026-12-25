@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { UsersService } from '../../../../core/services/users/users.service';
@@ -7,6 +7,7 @@ import Swal from 'sweetalert2';
     selector: 'app-editar-usuario',
     templateUrl: './editar-usuario.component.html',
     styleUrls: ['./editar-usuario.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditarUsuarioComponent implements OnInit {

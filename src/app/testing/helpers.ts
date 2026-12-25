@@ -4,13 +4,13 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ComponentsModule } from '../components/components.module';
 import { TEST_URL_API } from '../../enviroments/enviroments';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 // Solo para specs: monta las pantallas con sus dependencias reales y una API simulada.
 export function setupComponents(): HttpTestingController {
   TestBed.configureTestingModule({
     imports: [ComponentsModule, RouterTestingModule],
-    providers: [NgbActiveModal, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [NgbActiveModal, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 });
   return TestBed.inject(HttpTestingController);
 }

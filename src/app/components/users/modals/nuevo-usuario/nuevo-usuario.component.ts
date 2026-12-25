@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { UsersService } from '../../../../core/services/users/users.service';
@@ -7,6 +7,7 @@ import Swal from 'sweetalert2';
     selector: 'app-nuevo-usuario',
     templateUrl: './nuevo-usuario.component.html',
     styleUrls: ['./nuevo-usuario.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NuevoUsuarioComponent implements OnInit {

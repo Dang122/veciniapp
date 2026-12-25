@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { IncidenciasService } from '../../../core/services/incidencias/incidencias.service';
 import Swal from 'sweetalert2';
@@ -6,6 +6,7 @@ import Swal from 'sweetalert2';
     selector: 'app-incidencia-user',
     templateUrl: './incidencia-user.component.html',
     styleUrls: ['./incidencia-user.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IncidenciaUserComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UsersService } from '../../core/services/users/users.service';
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NuevoUsuarioComponent } from './modals/nuevo-usuario/nuevo-usuario.component';
@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
     selector: 'app-users',
     templateUrl: './users.component.html',
     styleUrls: ['./users.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UsersComponent implements OnInit {

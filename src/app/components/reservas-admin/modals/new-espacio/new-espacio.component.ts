@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EspaciosService } from '../../../../core/services/espacios/espacios.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
     selector: 'app-new-espacio',
     templateUrl: './new-espacio.component.html',
     styleUrls: ['./new-espacio.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewEspacioComponent implements OnInit {

@@ -1,10 +1,11 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AuthModule } from '../auth.module';
 import { api, signOut, text } from '../../testing/helpers';
 import { LoginComponent } from './login.component';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
@@ -13,7 +14,7 @@ describe('LoginComponent', () => {
 
   beforeEach(() => {
     signOut();
-    TestBed.configureTestingModule({ imports: [AuthModule, HttpClientTestingModule, RouterTestingModule] });
+    TestBed.configureTestingModule({ imports: [AuthModule, RouterTestingModule], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()] });
     http = TestBed.inject(HttpTestingController);
     navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
     fixture = TestBed.createComponent(LoginComponent);

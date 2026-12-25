@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AnunciosService } from '../../../core/services/anuncios/anuncios.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -12,9 +12,11 @@ export interface Ad {
   residencias : any;
 }
 @Component({
-  selector: 'app-new-anuncio',
-  templateUrl: './new-anuncio.component.html',
-  styleUrls: ['./new-anuncio.component.scss']
+    selector: 'app-new-anuncio',
+    templateUrl: './new-anuncio.component.html',
+    styleUrls: ['./new-anuncio.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NewAnuncioComponent implements OnInit {
   files: File[] = [];

@@ -7,18 +7,22 @@
     <div class="mb-3">
       <label for="nombre" class="form-label">Nombre:</label>
       <input type="text" class="form-control" id="nombre" formControlName="nombre" placeholder="Nombre de la residencia">
-      <div *ngIf="residenciaForm.get('nombre')?.invalid && residenciaForm.get('nombre')?.touched" class="text-danger">
-        Nombre es requerido.
-      </div>
+      @if (residenciaForm.get('nombre')?.invalid && residenciaForm.get('nombre')?.touched) {
+        <div class="text-danger">
+          Nombre es requerido.
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="direccion" class="form-label">Dirección:</label>
       <input type="text" class="form-control" id="direccion" formControlName="direccion" placeholder="Dirección de la residencia">
-      <div *ngIf="residenciaForm.get('direccion')?.invalid && residenciaForm.get('direccion')?.touched" class="text-danger">
-        Dirección es requerida.
-      </div>
+      @if (residenciaForm.get('direccion')?.invalid && residenciaForm.get('direccion')?.touched) {
+        <div class="text-danger">
+          Dirección es requerida.
+        </div>
+      }
     </div>
-    
+
   </form>
 </div>
 <div class="modal-footer">

@@ -16,11 +16,15 @@
       <label for="residenciaId">Residencia</label>
       <select id="residenciaId" formControlName="residencia" class="form-control" required>
         <option value="" disabled>Selecciona una residencia</option>
-        <option *ngFor="let residencia of residencias" [value]="residencia.id">{{ residencia.nombre }}</option>
+        @for (residencia of residencias; track residencia) {
+          <option [value]="residencia.id">{{ residencia.nombre }}</option>
+        }
       </select>
-      <div *ngIf="editAdForm.get('residencia')?.invalid && editAdForm.get('residencia')?.touched" class="text-danger">
-        Residencia es requerida.
-      </div>
+      @if (editAdForm.get('residencia')?.invalid && editAdForm.get('residencia')?.touched) {
+        <div class="text-danger">
+          Residencia es requerida.
+        </div>
+      }
     </div>
   </form>
 </div>

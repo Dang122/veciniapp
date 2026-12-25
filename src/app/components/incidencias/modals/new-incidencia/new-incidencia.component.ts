@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { IncidenciasService } from '../../../../core/services/incidencias/incidencias.service';
@@ -6,9 +6,11 @@ import Swal from 'sweetalert2';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UsersService } from '../../../../core/services/users/users.service';
 @Component({
-  selector: 'app-new-incidencia',
-  templateUrl: './new-incidencia.component.html',
-  styleUrls: ['./new-incidencia.component.scss']
+    selector: 'app-new-incidencia',
+    templateUrl: './new-incidencia.component.html',
+    styleUrls: ['./new-incidencia.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NewIncidenciaComponent implements OnInit {
   incidenceForm: FormGroup;

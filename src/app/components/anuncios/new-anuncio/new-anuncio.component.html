@@ -16,11 +16,15 @@
       <label for="residenciaId">Residencia</label>
       <select id="residenciaId" formControlName="residencia" class="form-control" required>
         <option value="" disabled>Selecciona una residencia</option>
-        <option *ngFor="let residencia of residencias" [value]="residencia.id">{{ residencia.nombre }}</option>
+        @for (residencia of residencias; track residencia) {
+          <option [value]="residencia.id">{{ residencia.nombre }}</option>
+        }
       </select>
-      <div *ngIf="newAdForm.get('residencia')?.invalid && newAdForm.get('residencia')?.touched" class="text-danger">
-        Residencia es requerida.
-      </div>
+      @if (newAdForm.get('residencia')?.invalid && newAdForm.get('residencia')?.touched) {
+        <div class="text-danger">
+          Residencia es requerida.
+        </div>
+      }
     </div>
     <ngx-dropzone (change)="onSelect($event)" [multiple]="true" accept="image/jpeg,image/jpg,image/png,image/gif">
       <ngx-dropzone-label>
@@ -29,10 +33,12 @@
           <h6>Suelta las imágenes aquí o haz clic para subir.</h6>
         </div>
       </ngx-dropzone-label>
-      <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
-        <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
-      </ngx-dropzone-preview>
-    </ngx-dropzone> 
+      @for (f of files; track f) {
+        <ngx-dropzone-preview [removable]="true" (removed)="onRemove(f)">
+          <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+        </ngx-dropzone-preview>
+      }
+    </ngx-dropzone>
 
   </form>
 </div>

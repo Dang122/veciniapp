@@ -1,10 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { IncidenciasService } from '../../../core/services/incidencias/incidencias.service';
 import { PreviewImagenComponent } from '../modals/preview/preview.component';
-import { Toast } from 'ngx-toastr';
 import Swal from 'sweetalert2';
 interface Imagen {
   url: string;
@@ -14,9 +13,11 @@ interface Imagen {
   path: any;
 }
 @Component({
-  selector: 'app-sidebar',
-  templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss']
+    selector: 'app-sidebar',
+    templateUrl: './sidebar.component.html',
+    styleUrls: ['./sidebar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SidebarComponent implements OnInit {
 

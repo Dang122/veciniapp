@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AnunciosService } from '../../../core/services/anuncios/anuncios.service';
 import Swal from 'sweetalert2';
@@ -12,9 +12,11 @@ export interface Ad {
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UsersService } from '../../../core/services/users/users.service';
 @Component({
-  selector: 'app-edit-anuncio',
-  templateUrl: './edit-anuncio.component.html',
-  styleUrls: ['./edit-anuncio.component.scss']
+    selector: 'app-edit-anuncio',
+    templateUrl: './edit-anuncio.component.html',
+    styleUrls: ['./edit-anuncio.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class EditAnuncioComponent implements OnInit {
   @Input() ad: any;

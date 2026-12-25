@@ -7,31 +7,43 @@
     <div class="mb-3">
       <label for="nombre" class="form-label">Nombre:</label>
       <input type="text" class="form-control" id="nombre" formControlName="nombre" placeholder="Nombre" tabindex="1" (keydown.enter)="focusNext($event)" #nombre>
-      <div *ngIf="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched" class="text-danger">
-        Nombre es requerido.
-      </div>
+      @if (formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched) {
+        <div class="text-danger">
+          Nombre es requerido.
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="apellidos" class="form-label">Apellidos:</label>
       <input type="text" class="form-control" id="apellidos" formControlName="apellidos" placeholder="Apellidos" tabindex="2" (keydown.enter)="focusNext($event)" #apellidos>
-      <div *ngIf="formulario.get('apellidos')?.invalid && formulario.get('apellidos')?.touched" class="text-danger">
-        Apellidos son requeridos.
-      </div>
+      @if (formulario.get('apellidos')?.invalid && formulario.get('apellidos')?.touched) {
+        <div class="text-danger">
+          Apellidos son requeridos.
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="email" class="form-label">Email:</label>
       <input type="email" class="form-control" id="email" formControlName="email" placeholder="Email" tabindex="3" (keydown.enter)="focusNext($event)" #email>
-      <div *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched" class="text-danger">
-        <div *ngIf="formulario.get('email')?.errors?.['required']">Email es requerido.</div>
-        <div *ngIf="formulario.get('email')?.errors?.['email']">Email no es válido.</div>
-      </div>
+      @if (formulario.get('email')?.invalid && formulario.get('email')?.touched) {
+        <div class="text-danger">
+          @if (formulario.get('email')?.errors?.['required']) {
+            <div>Email es requerido.</div>
+          }
+          @if (formulario.get('email')?.errors?.['email']) {
+            <div>Email no es válido.</div>
+          }
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="telefono" class="form-label">Telefono:</label>
       <input type="tel" class="form-control" id="telefono" formControlName="telefono" placeholder="Telefono" tabindex="4" (keydown.enter)="focusNext($event)" #telefono>
-      <div *ngIf="formulario.get('telefono')?.invalid && formulario.get('telefono')?.touched" class="text-danger">
-        Teléfono es requerido.
-      </div>
+      @if (formulario.get('telefono')?.invalid && formulario.get('telefono')?.touched) {
+        <div class="text-danger">
+          Teléfono es requerido.
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="rol" class="form-label">Rol</label>
@@ -40,9 +52,11 @@
         <option value="user">Usuario</option>
         <option value="admin">Administrador</option>
       </select>
-      <div *ngIf="formulario.get('rol')?.invalid && formulario.get('rol')?.touched" class="text-danger">
-        Rol es requerido.
-      </div>
+      @if (formulario.get('rol')?.invalid && formulario.get('rol')?.touched) {
+        <div class="text-danger">
+          Rol es requerido.
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="clave" class="form-label">Contraseña:</label>
@@ -50,19 +64,25 @@
         <input type="password" class="form-control" id="clave" formControlName="clave" placeholder="Contraseña" tabindex="6" (keydown.enter)="focusNext($event)" #clave>
         <button type="button" class="btn btn-secondary" (click)="generarClaveAleatoria()">Generar Contraseña</button>
       </div>
-      <div *ngIf="formulario.get('clave')?.invalid && formulario.get('clave')?.touched" class="text-danger">
-        Contraseña es requerida.
-      </div>
+      @if (formulario.get('clave')?.invalid && formulario.get('clave')?.touched) {
+        <div class="text-danger">
+          Contraseña es requerida.
+        </div>
+      }
     </div>
     <div class="form-group mb-3">
       <label for="residenciaId">Residencia</label>
       <select id="residenciaId" formControlName="residencia" class="form-control" tabindex="7" (keydown.enter)="focusNext($event)" required #residenciaId>
         <option value="" disabled>Selecciona una residencia</option>
-        <option *ngFor="let residencia of residencias" [value]="residencia.id">{{ residencia.nombre }}</option>
+        @for (residencia of residencias; track residencia) {
+          <option [value]="residencia.id">{{ residencia.nombre }}</option>
+        }
       </select>
-      <div *ngIf="formulario.get('residencia')?.invalid && formulario.get('residencia')?.touched" class="text-danger">
-        Residencia es requerida.
-      </div>
+      @if (formulario.get('residencia')?.invalid && formulario.get('residencia')?.touched) {
+        <div class="text-danger">
+          Residencia es requerida.
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="profileImage" class="form-label">Foto de perfil</label>

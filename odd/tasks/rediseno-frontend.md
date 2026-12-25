@@ -1,0 +1,33 @@
+# Rediseño del frontend de VeciniApp
+Objetivo: sustituir Bootstrap por un diseño propio, moderno y usable en el móvil, sin cambiar la API ni perder funciones.
+Una rama y un PR por fase (feature actual: test/red-de-seguridad). Tests: `npm test -- --watch=false --browsers=ChromeHeadless`.
+
+## Specs
+- S1 "Red de seguridad: arreglar los tests y cubrir login, permisos por rol, reservas e incidencias."
+- S2 "Actualizar Angular versión a versión, con build y tests en cada salto; quitar dependencias sin uso (`primeng`, `boxicons`, `cdk`, `ng-bootstrap` antiguo)."
+- S9 "otra cosa que tambien quiero cambiar es la estrutura de componentes en su momentos lo hice por modulos pero lo quiero cambiar todo a angular moderno": componentes standalone sin NgModules, rutas con carga diferida por pantalla, `inject()`, control de flujo `@if`/`@for`, interceptor funcional y signals.
+- S3 "Dirección visual: maquetas de login, inicio del vecino e incidencias de administración. Las apruebas antes de seguir."
+- S4 "Base común: colores, tipografía, botones, campos, tablas, diálogos, avisos, y estados de carga, vacío y error. Una sola navegación según el rol." Con Tailwind + Angular CDK.
+- S5 "Vecino: login, inicio con anuncios, incidencias, reservas y perfil." Pensado primero para móvil. Se mantienen el logo y el azul.
+- S6 "Administración: incidencias, reservas y espacios, usuarios, anuncios, residencias e inicio." Pensado primero para escritorio.
+- S7 "Cierre: quitar Bootstrap, jQuery y SweetAlert2; revisar accesibilidad y móvil; actualizar README y AGENTS.md."
+- S8 Se mantienen las rutas, los roles y el contrato con `backend-veciniapp`. Bootstrap convive hasta el final para que la app funcione siempre. Build y tests en verde en cada fase.
+
+## Tasks
+- T1 S1 tests (inline) - hecho: RED 17/18 fallaban; GREEN 77/77 y build correcto
+- T2 S2 Angular y dependencias (inline) - en curso
+- T8 S9 Angular moderno (inline) - pendiente de T2. Los signals se introducen al reescribir cada pantalla (T5 y T6)
+- T3 S3 maquetas - pendiente de T8; las aprueba el usuario
+- T4 S4 base común - pendiente de T3
+- T5 S5 vecino - pendiente de T4
+- T6 S6 administración - pendiente de T4
+- T7 S7 cierre - pendiente de T5 y T6
+
+## Log
+- L1 (2026-12-25): "si, seguramente tambien tenemos que planificar un rediseño total de la frontend sobretodo por el bootstrap queda muy anticuado, y en el momento que hice el proyecto lo hice muy rapido todo por que tenia tiempo"
+- L2 (2026-12-25): plan entregado; respuesta: "Start the plan".
+- Pregunta abierta del plan: ¿alguna app de referencia?
+- `src/enviroments/enviroments.ts` apunta a `localhost` en la copia local por un cambio del usuario: no incluirlo en los commits.
+- Errores ya existentes, a corregir al migrar cada pantalla: al borrar una incidencia (admin) los contadores se calculan antes de quitarla; `getResidenciaName`, `getUsuarioName` y `getEspacioName` fallan si la lista principal llega antes que la auxiliar.
+- L3 (2026-12-25): "otra cosa que tambien quiero cambiar es la estrutura de componentes en su momentos lo hice por modulos pero lo quiero cambiar todo a angular moderno"
+- L4 (2026-12-25), comentarios al plan: "¿Los vecinos entran sobre todo desde el móvil?" -> "Si"; "¿Mantenemos el logo y el azul, o también cambia la marca?" -> "si", interpretado como mantenerlos.

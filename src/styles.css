@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+/* Choca con el menú de Bootstrap en las pantallas antiguas. */
+@source not inline('collapse');
+
+@theme {
+  --font-sans: 'Barlow', sans-serif;
+  --color-ink: #1b2e35;
+  --color-muted: #4d6069;
+  --color-line: #d8e1ea;
+  --color-edge: #8296a1;
+  --color-brand: #0d6efd;
+  --color-action: #0a5bd3;
+  --color-action-dark: #0848a8;
+  --color-sky: #bfd8ff;
+  --color-pale: #eef4ff;
+  --color-danger: #9b1c12;
+  --color-danger-soft: #fde4e1;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-bold text-balance;
+  }
+  button:not(:disabled), label:has(input) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-sky);
+  }
+  input, select, textarea {
+    accent-color: var(--color-action);
+    caret-color: var(--color-action);
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-[17px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .button-primary {
+    @apply bg-action text-white hover:bg-action-dark;
+  }
+  .button-quiet {
+    @apply bg-pale text-action-dark hover:bg-sky;
+  }
+  .button-danger {
+    @apply bg-danger-soft text-danger hover:bg-[#fbd0cb];
+  }
+  .label {
+    @apply mb-1.5 block font-semibold;
+  }
+  .field {
+    @apply block min-h-13 w-full rounded-lg border-[1.5px] border-edge bg-white px-3.5 py-3 text-[17px] aria-invalid:border-danger;
+  }
+  .field-error {
+    @apply mt-1.5 text-[15px] font-medium text-danger;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

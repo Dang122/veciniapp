@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TEST_URL_API } from '../../enviroments/enviroments';
@@ -29,3 +29,10 @@ export function signOut() {
 }
 
 export const text = (element: HTMLElement) => (element.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+/** Espera a que los `resource` de la pantalla entreguen sus datos y la vuelve a pintar. */
+export async function settle(fixture: ComponentFixture<unknown>) {
+  await Promise.resolve();
+  await new Promise((resolve) => setTimeout(resolve));
+  fixture.detectChanges();
+}

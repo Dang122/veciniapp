@@ -3,6 +3,7 @@ import { ActivatedRouteSnapshot, Route, Router, RouterStateSnapshot } from '@ang
 import { routes } from '../../app.routes';
 import { signIn, signOut } from '../../testing/helpers';
 import { roleGuard } from './role.guard';
+import { sessionGuard } from './session.guard';
 
 describe('roleGuard', () => {
   let navigate: jasmine.Spy;
@@ -42,8 +43,20 @@ describe('roleGuard', () => {
     expect(screens.filter(isProtected).map((route) => route.path).sort()).toEqual([
       'anuncios', 'dashboard', 'incidencias', 'reservas-admin', 'residencias', 'users',
     ]);
-    expect(screens.filter((route) => !isProtected(route)).map((route) => route.path).sort()).toEqual([
-      'dashboard-user', 'error_404', 'incidencia', 'reserva',
-    ]);
+    expect(screens.filter((route) => route.path && !isProtected(route)).map((route) => route.path)).toEqual(['error_404']);
+  });
+
+  it('exige sesión en el resto de pantallas', () => {
+    const shell = routes.find((route) => route.path === 'components')!.children!.find((route) => route.path === '')!;
+    expect(shell.canActivate).toEqual([sessionGuard]);
+    expect(shell.children!.map((route) => route.path).sort()).toEqual(['dashboard-user', 'incidencia', 'perfil', 'reserva']);
+
+    const enterShell = () => TestBed.runInInjectionContext(() => sessionGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot));
+    expect(String(enterShell())).toBe('/auth');
+  });
+
+  it('deja pasar con sesión', () => {
+    signIn();
+    expect(TestBed.runInInjectionContext(() => sessionGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot))).toBeTrue();
   });
 });

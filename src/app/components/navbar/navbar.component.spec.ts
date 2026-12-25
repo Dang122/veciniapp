@@ -26,6 +26,6 @@ describe('NavbarComponent', () => {
     fixture.componentInstance.logout();
     expect(localStorage.getItem('token')).toBeNull();
     expect(localStorage.getItem('auth_user')).toBeNull();
-    expect(navigate).toHaveBeenCalledOnceWith(['auth']);
+    expect(navigate).toHaveBeenCalledOnceWith(['/auth']);
   });
 });

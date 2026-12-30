@@ -31,9 +31,6 @@ Por defecto la aplicación llama a la API desplegada en Render. Para usar la API
 | `npm run watch` | Build de desarrollo que se repite con cada cambio |
 | `npm test -- --watch=false --browsers=ChromeHeadless` | Tests con Karma y Jasmine (necesita Chrome) |
 
-**Estado de los tests:** fallan 17 de 18. Los specs son los generados por defecto y no declaran sus
-dependencias (`HttpClient`, `NgbActiveModal`...).
-
 ## Pantallas
 
 Todas cuelgan de `/components`, salvo el login (`/auth`).

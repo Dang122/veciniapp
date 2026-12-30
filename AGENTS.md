@@ -6,11 +6,9 @@ La API es un proyecto Express en otro repositorio (`backend-veciniapp`), con su 
 ## Comandos
 
 - Desarrollo: `npm start`
-- Antes de dar un cambio por terminado: `npm run build`
-- Tests: `npm test -- --watch=false --browsers=ChromeHeadless`
+- Antes de dar un cambio por terminado: `npm run build` y `npm test -- --watch=false --browsers=ChromeHeadless`
 
-Fallan 17 de 18 tests porque los specs generados no declaran sus providers. No son una regresión, pero
-tampoco sirven para validar un cambio: si se toca un archivo con spec, arreglar ese spec.
+Los tests simulan la API: no necesitan el backend. `src/app/testing/helpers.ts` tiene lo común (sesión, URL y montaje).
 
 ## Estructura
 
@@ -20,6 +18,7 @@ tampoco sirven para validar un cambio: si se toca un archivo con spec, arreglar 
 - `src/app/core/services/`: un servicio por recurso; es la única capa que llama a la API
 - `src/app/core/interceptors/auth.interceptor.ts`: envía el token y gestiona la sesión caducada
 - `src/app/core/guards/role.guard.ts`: acceso por rol
+- `src/app/core/services/api-contract.spec.ts`: rutas y métodos acordados con el backend
 - `src/enviroments/enviroments.ts`: URL de la API (`TEST_URL_API`)
 
 La carpeta se llama `enviroments`, sin la segunda «n»: respetar el nombre en los imports.

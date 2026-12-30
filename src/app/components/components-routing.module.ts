@@ -11,7 +11,7 @@ import { ReservasAdminComponent } from './reservas-admin/reservas-admin.componen
 import { ErrorComponent } from './error-404/error-404.component';
 import { ResidenciasComponent } from './residencias/residencias.component';
 import { roleGuard } from '../core/guards/role.guard';
-const routes: Routes = [
+export const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent, canActivate: [roleGuard], data: { expectedRole: 'admin' } },
   { path: 'users', component: UsersComponent ,canActivate: [roleGuard], data: { expectedRole: 'admin' }},
   { path: 'incidencias',component:IncidenciasComponent, canActivate: [roleGuard], data: { expectedRole: 'admin' }} ,

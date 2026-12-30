@@ -1,0 +1,70 @@
+<app-page-head heading="Tu perfil" />
+
+<div class="max-w-2xl space-y-12 py-6 md:py-8" [class]="session.isAdmin() ? '' : 'mx-auto px-5'">
+  @switch (state()) {
+    @case ('loading') { <p role="status" class="text-muted">Cargando tus datos…</p> }
+    @case ('error') {
+      <div role="alert" class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-danger-soft p-4 text-danger">
+        <span class="font-medium">No se han podido cargar tus datos.</span>
+        <button type="button" class="button bg-white" (click)="load()">Reintentar</button>
+      </div>
+    }
+    @case ('ready') {
+      <form [formGroup]="datos" (ngSubmit)="save()" class="space-y-5" novalidate>
+        <div class="flex items-center gap-4">
+          <app-photo [source]="foto()" alt="Tu foto" class="size-20 shrink-0 rounded-lg" />
+          <app-file-picker label="Cambiar foto" class="min-w-0 flex-1" [(files)]="files" />
+        </div>
+        <div>
+          <label for="nombre" class="label">Nombre</label>
+          <input id="nombre" type="text" autocomplete="given-name" formControlName="nombre" class="field" [attr.aria-invalid]="invalid(datos.controls.nombre)" aria-describedby="nombre-error" />
+          <p id="nombre-error" class="field-error" [hidden]="!invalid(datos.controls.nombre)">Escribe tu nombre.</p>
+        </div>
+        <div>
+          <label for="apellidos" class="label">Apellidos</label>
+          <input id="apellidos" type="text" autocomplete="family-name" formControlName="apellidos" class="field" [attr.aria-invalid]="invalid(datos.controls.apellidos)" aria-describedby="apellidos-error" />
+          <p id="apellidos-error" class="field-error" [hidden]="!invalid(datos.controls.apellidos)">Escribe tus apellidos.</p>
+        </div>
+        <div>
+          <label for="email" class="label">Email</label>
+          <input id="email" type="email" autocomplete="email" formControlName="email" class="field" [attr.aria-invalid]="invalid(datos.controls.email)" aria-describedby="email-error" />
+          <p id="email-error" class="field-error" [hidden]="!invalid(datos.controls.email)">Escribe un email válido.</p>
+        </div>
+        <div>
+          <label for="telefono" class="label">Teléfono</label>
+          <input id="telefono" type="tel" autocomplete="tel" formControlName="telefono" class="field" />
+        </div>
+        <div>
+          <label for="direccion" class="label">Dirección</label>
+          <input id="direccion" type="text" autocomplete="street-address" formControlName="direccion" class="field" />
+        </div>
+        <button type="submit" class="button button-primary w-full sm:w-auto" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar cambios' }}</button>
+      </form>
+    }
+  }
+
+  <form [formGroup]="clave" (ngSubmit)="changePassword()" class="space-y-5" novalidate>
+    <h2 class="text-[22px]">Cambiar contraseña</h2>
+    <input type="email" autocomplete="username" [value]="session.user()?.email" hidden />
+        <div>
+          <label for="actual" class="label">Contraseña actual</label>
+          <input id="actual" type="password" autocomplete="current-password" formControlName="actual" class="field" [attr.aria-invalid]="invalid(clave.controls.actual)" aria-describedby="actual-error" />
+          <p id="actual-error" class="field-error" [hidden]="!invalid(clave.controls.actual)">Escribe tu contraseña actual.</p>
+        </div>
+        <div>
+          <label for="nueva" class="label">Contraseña nueva</label>
+          <input id="nueva" type="password" autocomplete="new-password" formControlName="nueva" class="field" [attr.aria-invalid]="invalid(clave.controls.nueva)" aria-describedby="nueva-error" />
+          <p id="nueva-error" class="field-error" [hidden]="!invalid(clave.controls.nueva)">Usa al menos 6 caracteres.</p>
+        </div>
+        <div>
+          <label for="repetida" class="label">Repite la contraseña nueva</label>
+          <input id="repetida" type="password" autocomplete="new-password" formControlName="repetida" class="field" [attr.aria-invalid]="invalid(clave.controls.repetida) || (clave.hasError('mismatch') && clave.controls.repetida.touched)" aria-describedby="repetida-error" />
+          <p id="repetida-error" class="field-error" [hidden]="!invalid(clave.controls.repetida) && !((clave.hasError('mismatch') && clave.controls.repetida.touched))">Las contraseñas no coinciden.</p>
+        </div>
+    <button type="submit" class="button button-primary w-full sm:w-auto" [disabled]="changing()">{{ changing() ? 'Cambiando…' : 'Cambiar contraseña' }}</button>
+  </form>
+
+  @if (!session.isAdmin()) {
+    <button type="button" class="button button-quiet w-full sm:w-auto" (click)="session.end()">Cerrar sesión</button>
+  }
+</div>

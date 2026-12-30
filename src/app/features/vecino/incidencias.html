@@ -1,0 +1,48 @@
+<app-page-head heading="Incidencias" />
+
+<div class="mx-auto max-w-2xl space-y-8 px-5 py-6 md:py-8">
+  @if (formOpen()) {
+    <form (submit)="submit($event)" class="space-y-5" novalidate>
+      <h2 class="text-[22px]">Avisar de una incidencia</h2>
+      <div>
+        <label for="descripcion" class="label">¿Qué ocurre y dónde?</label>
+        <textarea id="descripcion" rows="4" class="field" aria-describedby="descripcion-error"
+          [value]="descripcion()" (input)="descripcion.set($any($event.target).value)"
+          [attr.aria-invalid]="touched() && !descripcion().trim()"></textarea>
+        <p id="descripcion-error" class="field-error" [hidden]="!touched() || !!descripcion().trim()">Describe la incidencia para poder enviarla.</p>
+      </div>
+      <app-file-picker label="Añadir fotos" [multiple]="true" [(files)]="files" />
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <button type="submit" class="button button-primary" [disabled]="sending()">{{ sending() ? 'Enviando…' : 'Enviar incidencia' }}</button>
+        <button type="button" class="button button-quiet" (click)="formOpen.set(false)">Cancelar</button>
+      </div>
+    </form>
+  } @else {
+    <button type="button" class="button button-primary w-full sm:w-auto" (click)="formOpen.set(true)">
+      <app-icon name="plus" [size]="20" />Avisar de una incidencia
+    </button>
+  }
+
+  <section>
+    <h2 class="mb-3 text-[22px]">Tus incidencias</h2>
+    <app-load-state [data]="incidencias" empty="No has avisado de ninguna incidencia.">
+      <ul class="divide-y divide-line border-y border-line">
+        @for (incidencia of recientes(); track incidencia.id) {
+          <li class="flex items-start gap-3 py-4">
+            <div class="min-w-0 flex-1">
+              <p class="text-[17px] leading-snug font-semibold wrap-anywhere">{{ incidencia.descripcion }}</p>
+              <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <app-status-chip [status]="incidencia.estado" />
+                <span class="text-sm text-muted">{{ incidencia.fecha | date: "d 'de' MMMM" }}</span>
+              </p>
+            </div>
+            <button type="button" class="grid size-11 shrink-0 place-items-center rounded-lg text-muted hover:bg-danger-soft hover:text-danger"
+              [attr.aria-label]="'Eliminar incidencia: ' + incidencia.descripcion" (click)="remove(incidencia)">
+              <app-icon name="trash" />
+            </button>
+          </li>
+        }
+      </ul>
+    </app-load-state>
+  </section>
+</div>

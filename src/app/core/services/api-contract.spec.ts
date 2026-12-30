@@ -1,7 +1,7 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { api, signIn, signOut } from '../../testing/helpers';
+import { api, setupComponents, signIn, signOut } from '../../testing/helpers';
 import { AnunciosService } from './anuncios/anuncios.service';
 import { AuthService } from './auth.service';
 import { EspaciosService } from './espacios/espacios.service';
@@ -72,8 +72,7 @@ describe('Contrato con la API', () => {
 
   beforeEach(() => {
     signIn();
-    TestBed.configureTestingModule({ imports: [HttpClientTestingModule] });
-    http = TestBed.inject(HttpTestingController);
+    http = setupComponents();
   });
   afterEach(() => {
     http.verify();

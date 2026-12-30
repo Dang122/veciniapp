@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { TEST_URL_API } from '../../../../enviroments/enviroments';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -6,8 +6,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ResidenciasService {
+private http = inject(HttpClient);
 
-constructor(private http : HttpClient) { }
 
 
 crearResidencia(residencia: any): Observable<any> {

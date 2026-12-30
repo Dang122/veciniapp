@@ -1,0 +1,51 @@
+<app-page-head [heading]="'Hola, ' + session.user()?.name" [subtitle]="residencia()" />
+
+<div class="mx-auto grid max-w-5xl gap-8 px-5 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10 md:py-8">
+  <div class="space-y-8">
+    <div class="grid grid-cols-2 gap-3">
+      <a routerLink="/components/reserva" class="flex min-h-29 flex-col justify-between gap-5 rounded-lg bg-action p-4 text-lg leading-tight font-semibold text-white transition-colors hover:bg-action-dark">
+        <app-icon name="calendar" [size]="28" />Reservar un espacio
+      </a>
+      <a routerLink="/components/incidencia" [queryParams]="{ nueva: 1 }" class="flex min-h-29 flex-col justify-between gap-5 rounded-lg bg-sky p-4 text-lg leading-tight font-semibold transition-colors hover:bg-[#a5c8ff]">
+        <app-icon name="alert" [size]="28" />Avisar de una incidencia
+      </a>
+    </div>
+
+    @if (abiertas().length) {
+      <section>
+        <div class="mb-3 flex items-baseline justify-between">
+          <h2 class="text-[22px]">Tus incidencias</h2>
+          <a routerLink="/components/incidencia" class="py-2 font-semibold text-action underline underline-offset-3">Ver todas</a>
+        </div>
+        <ul class="space-y-2">
+          @for (incidencia of abiertas(); track incidencia.id) {
+            <li class="flex flex-col items-start gap-1.5 rounded-lg bg-pale px-4 py-3.5">
+              <strong class="line-clamp-2 text-[17px] leading-snug font-semibold wrap-anywhere">{{ incidencia.descripcion }}</strong>
+              <app-status-chip [status]="incidencia.estado" />
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+
+  <section>
+    <h2 class="mb-3 text-[22px]">Tablón de anuncios</h2>
+    <app-load-state [data]="anuncios" empty="Todavía no hay anuncios en tu comunidad.">
+      <ul class="divide-y divide-line">
+        @for (anuncio of recientes(); track anuncio.id; let first = $first) {
+          <li class="py-4.5 first:pt-0" [class.flex]="!first" [class.gap-4]="!first">
+            @if (anuncio.foto; as foto) {
+              <app-photo [source]="foto" [class]="first ? 'mb-3 aspect-video w-full rounded-lg' : 'size-20 shrink-0 rounded-lg'" />
+            }
+            <div class="min-w-0">
+              <h3 class="text-lg leading-snug font-semibold wrap-anywhere">{{ anuncio.titulo }}</h3>
+              <p class="mt-0.5 leading-normal whitespace-pre-line text-muted wrap-anywhere">{{ anuncio.contenido }}</p>
+              <p class="mt-1 text-sm text-muted">{{ anuncio.fecha_publicacion | date: "d 'de' MMMM" }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </app-load-state>
+  </section>
+</div>

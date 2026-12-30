@@ -1,5 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Session } from '../../core/session';
 import { Toast } from '../../shared/ui/toast';
 import { api, setupComponents, signIn, signOut, text } from '../../testing/helpers';
 import { Perfil } from './perfil';
@@ -40,8 +41,10 @@ describe('Perfil', () => {
     expect(body.get('nombre')).toBe('Eva');
     expect(body.get('telefono')).toBe('');
     expect(body.has('foto')).toBeFalse();
+    expect(TestBed.inject(Session).user()?.name).toBe('Ana');
     request.flush({});
     expect(messages()[0].kind).toBe('success');
+    expect(TestBed.inject(Session).user()?.name).toBe('Eva');
   });
 
   it('no cambia la contraseña si no coinciden', () => {

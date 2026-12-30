@@ -34,3 +34,5 @@ Una rama y un PR por fase (feature actual: test/red-de-seguridad). Tests: `npm t
 - Identidad: Barlow; tinta #1b2e35; azul #0d6efd (logo y cabecera) y #0a5bd3 (botones y enlaces); #bfd8ff y #eef4ff; barra oscura de 10px como remate.
 - Corregidos: contadores al borrar una incidencia; pantallas rotas si los nombres llegaban tarde; el administrador no podía crear incidencias (no se enviaba la residencia); se admitían contraseñas de menos de 6 caracteres, con las que el login no deja entrar.
 - Los guardados se probaron en Chrome con las escrituras simuladas, no contra la base de datos.
+- 2026-12-30: PR #2 a #7 abiertos, uno por fase. Revisión nativa del PR #5 aprobada, con cuatro avisos menores.
+- 2026-12-30, "Si" a corregir esos avisos en el PR #7: hora ocupada que seguía elegida, nombre antiguo tras editar el perfil, cambio de cuenta en otra pestaña y orden de las incidencias en el inicio. RED 7 fallos; GREEN 100/100 y build; cambio de cuenta comprobado en Chrome con dos pestañas.

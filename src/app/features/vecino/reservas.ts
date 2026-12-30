@@ -65,6 +65,7 @@ export class ReservasVecino {
       error: () => {
         this.sending.set(false);
         this.toast.error('No se ha podido hacer la reserva. Puede que esa hora ya esté ocupada.');
+        this.hora.set(null);
         this.horas.reload();
       },
     });

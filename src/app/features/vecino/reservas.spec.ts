@@ -95,8 +95,12 @@ describe('ReservasVecino', () => {
     expect(text(page)).not.toContain('Anteriores');
   });
 
-  it('avisa si la reserva falla', async () => {
+  it('si la reserva falla avisa y obliga a elegir otra hora', async () => {
     (await submit()).flush({}, { status: 409, statusText: 'Conflict' });
     expect(messages()[0].kind).toBe('error');
+    await settle(fixture);
+    http.expectOne(hours('2090-05-10')).flush({ horasDisponibles: ['09:00:00'] });
+    await settle(fixture);
+    expect(reserve().disabled).toBeTrue();
   });
 });

@@ -73,11 +73,13 @@ export class Perfil {
     const [foto] = this.files();
     if (foto) body.append('foto', foto);
 
+    const { nombre, email } = this.datos.getRawValue();
     this.saving.set(true);
     this.users.editarPerfil(body).subscribe({
       next: () => {
         this.saving.set(false);
         this.files.set([]);
+        this.session.update({ name: nombre, email });
         if (foto) this.foto.set(this.users.getFoto(this.session.user()?.id));
         this.toast.success('Perfil guardado.');
       },

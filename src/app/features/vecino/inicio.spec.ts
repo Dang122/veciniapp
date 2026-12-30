@@ -37,6 +37,17 @@ describe('InicioVecino', () => {
     http.expectNone(api('/anuncios/ver_imagen/2'));
   });
 
+  it('muestra las dos incidencias abiertas más recientes, vengan en el orden que vengan', async () => {
+    http.expectOne(api('/incidencias/incidencias-usuario/id-firmado')).flush([
+      { id: 3, descripcion: 'Tercera', estado: 'Pendiente', fecha: '2026-01-04' },
+      { id: 1, descripcion: 'Primera', estado: 'Pendiente', fecha: '2026-01-02' },
+      { id: 2, descripcion: 'Segunda', estado: 'En proceso', fecha: '2026-01-03' },
+    ]);
+    await settle(fixture);
+    expect(text(page)).toMatch(/Tercera.*Segunda/);
+    expect(text(page)).not.toContain('Primera');
+  });
+
   it('si fallan los anuncios permite reintentar', async () => {
     http.expectOne(api('/anuncios/7')).flush({}, { status: 500, statusText: 'Error' });
     await settle(fixture);

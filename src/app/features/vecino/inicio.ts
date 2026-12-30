@@ -43,6 +43,9 @@ export class InicioVecino {
   );
 
   protected abiertas = computed(() =>
-    rows(this.incidencias).filter((incidencia) => incidencia.estado !== 'Completada').slice(-2).reverse(),
+    rows(this.incidencias)
+      .filter((incidencia) => incidencia.estado !== 'Completada')
+      .sort((a, b) => b.id - a.id)
+      .slice(0, 2),
   );
 }
